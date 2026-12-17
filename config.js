@@ -1,0 +1,2 @@
+window.SB_URL="https://tjtzaivoylzdclvtptpt.supabase.co";
+window.SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqdHphaXZveWx6ZGNsdnRwdHB0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDM1MzAsImV4cCI6MjExMzAxOTUzMH0.XT4sFjpMc0SaIX4xUeS-";
