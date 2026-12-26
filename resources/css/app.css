@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+    --color-ivory: #FBF8F2;
+    --color-cream: #F5EFE3;
+    --color-beige: #E8DCC8;
+    --color-champagne: #C9A96E;
+    --color-champagne-dark: #A8864A;
+    --color-brown: #4A2F1E;
+    --color-brown-dark: #2E1D12;
+    --color-brown-soft: #8A7560;
+    --color-champagne-light: #E3CFA6;
+    --font-sans: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--color-ivory);
+}
+
+
+/* ---------- Premium button system ---------- */
+.btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-brown text-ivory shadow-sm hover:bg-brown-dark hover:shadow-lg hover:-translate-y-0.5;
+}
+.btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-champagne text-brown-dark shadow-sm hover:bg-champagne-dark hover:text-ivory hover:shadow-lg hover:-translate-y-0.5;
+}
+.btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] border border-brown bg-transparent text-brown hover:bg-brown hover:text-ivory;
+}
+.btn-ghost {
+    @apply inline-flex items-center gap-2 bg-transparent px-3 py-2 text-sm text-brown transition duration-300 hover:text-champagne-dark;
+}
+.btn-sm {
+    @apply px-4 py-2 text-xs;
+}
+.btn-block {
+    @apply w-full;
+}
+
+/* ---------- Cards and imagery ---------- */
+.card-lift {
+    @apply transition duration-500 ease-out hover:-translate-y-1 hover:shadow-xl;
+}
+.img-zoom {
+    @apply transition duration-700 ease-out group-hover:scale-105;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary, .btn-gold, .btn-outline, .card-lift, .img-zoom { transition: none; transform: none !important; }
+}

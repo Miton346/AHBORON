@@ -1,0 +1,2 @@
+# Add with: crontab -e  (as the web user)
+* * * * * cd /var/www/ahboron/current && php artisan schedule:run >> /dev/null 2>&1

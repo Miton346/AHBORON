@@ -1,0 +1,92 @@
+import { Link } from '@inertiajs/react';
+import { useEffect, useState, useCallback } from 'react';
+import ProductImage from './ProductImage';
+import Button from './Button';
+import { ChevronLeft, ChevronRight, ArrowIcon } from './Icons';
+
+const INTERVAL_MS = 6000;
+
+/**
+ * Automatic campaign slider. Slides come only from banners uploaded in the admin panel.
+ * With no banners, it shows the brand panel instead of a stock or unrelated photo.
+ */
+export default function HeroCarousel({ banners }) {
+    const [index, setIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const count = banners.length;
+
+    const next = useCallback(() => setIndex((i) => (i + 1) % count), [count]);
+    const prev = () => setIndex((i) => (i - 1 + count) % count);
+
+    useEffect(() => {
+        if (count < 2 || paused) return undefined;
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return undefined;
+        const id = setInterval(next, INTERVAL_MS);
+        return () => clearInterval(id);
+    }, [count, paused, next]);
+
+    if (count === 0) {
+        return (
+            <section className="relative flex h-[440px] flex-col items-center justify-center overflow-hidden bg-cream px-6 text-center md:h-[600px]">
+                <img src="/assets/images/logo.png" alt="AHBORON" className="mb-6 h-40 w-auto md:h-52" />
+                <p className="max-w-md text-sm leading-7 text-brown-soft">প্রিমিয়াম বাংলাদেশি ফ্যাশনের নতুন কালেকশন। ক্যাম্পেইন ব্যানার যুক্ত হলে এখানে স্লাইডার দেখাবে।</p>
+                <Button variant="gold" href="/products" className="mt-8" icon={<ArrowIcon />}>এখনই কেনাকাটা করুন</Button>
+            </section>
+        );
+    }
+
+    return (
+        <section
+            className="group relative h-[440px] overflow-hidden bg-brown md:h-[600px]"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+            aria-roledescription="carousel"
+            aria-label="প্রচারণা স্লাইডার"
+        >
+            {banners.map((b, i) => (
+                <div
+                    key={b.id}
+                    className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                    aria-hidden={i !== index}
+                >
+                    <ProductImage src={b.image} alt={b.title || 'প্রচারণা'} className="h-full w-full" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-brown-dark/70 via-brown-dark/20 to-transparent" />
+                    {(b.title || b.link) && (
+                        <div className="absolute bottom-16 left-6 max-w-lg text-ivory md:bottom-24 md:left-16">
+                            {b.title && <h2 className="font-serif text-3xl leading-tight md:text-5xl">{b.title}</h2>}
+                            {b.link && (
+                                <Button variant="gold" href={b.link} className="mt-6" icon={<ArrowIcon />} tabIndex={i === index ? 0 : -1}>
+                                    এখনই কেনাকাটা করুন
+                                </Button>
+                            )}
+                        </div>
+                    )}
+                </div>
+            ))}
+
+            {count > 1 && (
+                <>
+                    <button onClick={prev} aria-label="আগের স্লাইড" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
+                        <ChevronLeft />
+                    </button>
+                    <button onClick={next} aria-label="পরের স্লাইড" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
+                        <ChevronRight />
+                    </button>
+                    <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
+                        {banners.map((b, i) => (
+                            <button
+                                key={b.id}
+                                onClick={() => setIndex(i)}
+                                aria-label={`স্লাইড ${i + 1}`}
+                                className={`h-1.5 rounded-full transition-all duration-500 ${i === index ? 'w-8 bg-champagne' : 'w-3 bg-ivory/60 hover:bg-ivory'}`}
+                            />
+                        ))}
+                    </div>
+                </>
+            )}
+        </section>
+    );
+}
