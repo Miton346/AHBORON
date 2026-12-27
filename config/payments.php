@@ -14,7 +14,9 @@ return [
         'cod' => ['label' => 'Cash on Delivery', 'label_bn' => 'ক্যাশ অন ডেলিভারি', 'mode' => 'offline'],
         'bkash' => ['label' => 'bKash', 'label_bn' => 'বিকাশ', 'mode' => 'manual', 'number' => env('BKASH_MERCHANT_NUMBER')],
         'nagad' => ['label' => 'Nagad', 'label_bn' => 'নগদ', 'mode' => 'manual', 'number' => env('NAGAD_MERCHANT_NUMBER')],
-    ],
+    ] + (env('ROCKET_MERCHANT_NUMBER') ? [
+        'rocket' => ['label' => 'Rocket', 'label_bn' => 'রকেট', 'mode' => 'manual', 'number' => env('ROCKET_MERCHANT_NUMBER')],
+    ] : []),
     'gateway' => [
         'enabled' => false,
         'api_key' => env('PAYMENT_GATEWAY_API_KEY'),

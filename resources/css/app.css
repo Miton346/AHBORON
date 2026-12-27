@@ -49,3 +49,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .btn-primary, .btn-gold, .btn-outline, .card-lift, .img-zoom { transition: none; transform: none !important; }
 }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

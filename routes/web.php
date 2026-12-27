@@ -123,3 +123,11 @@ Route::prefix('admin')->middleware(['auth', 'admin.access'])->name('admin.')->gr
 });
 
 require __DIR__.'/auth.php';
+
+// Serves uploaded photos when the host has no public/storage symlink.
+\Illuminate\Support\Facades\Route::get('/storage/{path}', function (string $path) {
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_unless(preg_match('/\.(jpe?g|png|webp|gif)$/i', $path) && ! str_contains($path, '..') && $disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*');

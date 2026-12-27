@@ -35,7 +35,7 @@ class CheckoutController extends Controller
             ])->values(),
             'upazilas' => Upazila::orderBy('name_en')->get(['id', 'district_id', 'name_bn']),
             'payment_methods' => collect(config('payments.methods'))->map(fn ($m, $k) => [
-                'key' => $k, 'label' => $m['label_bn'], 'mode' => $m['mode'],
+                'key' => $k, 'label' => $m['label'], 'mode' => $m['mode'],
                 'number' => $m['number'] ?? null,
             ])->values(),
         ]);
@@ -53,9 +53,9 @@ class CheckoutController extends Controller
             'area' => ['nullable', 'string', 'max:150'],
             'full_address' => ['required', 'string', 'max:500'],
             'delivery_instructions' => ['nullable', 'string', 'max:300'],
-            'payment_method' => ['required', 'in:cod,bkash,nagad'],
-            'sender_number' => ['required_if:payment_method,bkash,nagad', 'nullable', 'regex:/^01[3-9]\d{8}$/'],
-            'transaction_id' => ['required_if:payment_method,bkash,nagad', 'nullable', 'string', 'max:100'],
+            'payment_method' => ['required', 'in:'.implode(',', array_keys(config('payments.methods')))],
+            'sender_number' => ['required_if:payment_method,bkash,nagad,rocket', 'nullable', 'regex:/^01[3-9]\d{8}$/'],
+            'transaction_id' => ['required_if:payment_method,bkash,nagad,rocket', 'nullable', 'string', 'max:100'],
             'coupon_code' => ['nullable', 'string', 'max:50'],
         ], [
             'mobile.regex' => 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন 017XXXXXXXX)।',

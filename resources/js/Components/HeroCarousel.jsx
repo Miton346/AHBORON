@@ -5,6 +5,7 @@ import Button from './Button';
 import { ChevronLeft, ChevronRight, ArrowIcon } from './Icons';
 
 const INTERVAL_MS = 6000;
+const TILES = [['Shirts', 'shirt', 'premium-shirts'], ['Panjabi', 'panjabi', 'panjabi'], ['Hijab', 'hijab', 'hijab'], ['Bags', 'bag', 'bags']];
 
 /**
  * Automatic campaign slider. Slides come only from banners uploaded in the admin panel.
@@ -28,10 +29,18 @@ export default function HeroCarousel({ banners }) {
 
     if (count === 0) {
         return (
-            <section className="relative flex h-[440px] flex-col items-center justify-center overflow-hidden bg-cream px-6 text-center md:h-[600px]">
-                <img src="/assets/images/logo.png" alt="AHBORON" className="mb-6 h-40 w-auto md:h-52" />
-                <p className="max-w-md text-sm leading-7 text-brown-soft">প্রিমিয়াম বাংলাদেশি ফ্যাশনের নতুন কালেকশন। ক্যাম্পেইন ব্যানার যুক্ত হলে এখানে স্লাইডার দেখাবে।</p>
-                <Button variant="gold" href="/products" className="mt-8" icon={<ArrowIcon />}>এখনই কেনাকাটা করুন</Button>
+            <section className="bg-brown px-4 py-14 text-center text-ivory md:py-24">
+                <h1 className="mx-auto max-w-xl font-serif text-3xl leading-snug md:text-5xl">Fashion made for Bangladesh</h1>
+                <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-beige">Shirts, panjabi, women’s wear and everyday accessories.</p>
+                <Button variant="gold" href="/products" className="mt-7" icon={<ArrowIcon />}>Shop now</Button>
+                <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3">
+                    {TILES.map(([label, icon, slug]) => (
+                        <Link key={label} href={`/products?category=${slug}`} className="text-xs text-beige">
+                            <ProductImage alt={icon} className="mb-2 aspect-square w-full rounded-full ring-1 ring-champagne-light/40 !pb-0" />
+                            {label}
+                        </Link>
+                    ))}
+                </div>
             </section>
         );
     }
@@ -44,7 +53,7 @@ export default function HeroCarousel({ banners }) {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
             aria-roledescription="carousel"
-            aria-label="প্রচারণা স্লাইডার"
+            aria-label="Campaign slider"
         >
             {banners.map((b, i) => (
                 <div
@@ -52,14 +61,14 @@ export default function HeroCarousel({ banners }) {
                     className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                     aria-hidden={i !== index}
                 >
-                    <ProductImage src={b.image} alt={b.title || 'প্রচারণা'} className="h-full w-full" />
+                    <ProductImage src={b.image} alt={b.title || 'Campaign'} className="h-full w-full" />
                     <div className="absolute inset-0 bg-gradient-to-r from-brown-dark/70 via-brown-dark/20 to-transparent" />
                     {(b.title || b.link) && (
                         <div className="absolute bottom-16 left-6 max-w-lg text-ivory md:bottom-24 md:left-16">
                             {b.title && <h2 className="font-serif text-3xl leading-tight md:text-5xl">{b.title}</h2>}
                             {b.link && (
                                 <Button variant="gold" href={b.link} className="mt-6" icon={<ArrowIcon />} tabIndex={i === index ? 0 : -1}>
-                                    এখনই কেনাকাটা করুন
+                                    Shop now
                                 </Button>
                             )}
                         </div>
@@ -69,10 +78,10 @@ export default function HeroCarousel({ banners }) {
 
             {count > 1 && (
                 <>
-                    <button onClick={prev} aria-label="আগের স্লাইড" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
+                    <button onClick={prev} aria-label="Previous slide" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
                         <ChevronLeft />
                     </button>
-                    <button onClick={next} aria-label="পরের স্লাইড" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
+                    <button onClick={next} aria-label="Next slide" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/80 p-2 text-brown opacity-0 transition group-hover:opacity-100 hover:bg-ivory">
                         <ChevronRight />
                     </button>
                     <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
@@ -80,7 +89,7 @@ export default function HeroCarousel({ banners }) {
                             <button
                                 key={b.id}
                                 onClick={() => setIndex(i)}
-                                aria-label={`স্লাইড ${i + 1}`}
+                                aria-label={`Slide ${i + 1}`}
                                 className={`h-1.5 rounded-full transition-all duration-500 ${i === index ? 'w-8 bg-champagne' : 'w-3 bg-ivory/60 hover:bg-ivory'}`}
                             />
                         ))}

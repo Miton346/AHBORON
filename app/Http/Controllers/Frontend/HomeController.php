@@ -35,7 +35,7 @@ class HomeController extends Controller
                     'promo' => $bannersFor('promo'),
                 ],
                 'categories' => Category::where('is_active', true)->whereNull('parent_id')
-                    ->orderBy('sort_order')->get(['id', 'name_bn', 'slug', 'group', 'image'])->values(),
+                    ->orderBy('sort_order')->get(['id', 'name_bn', 'name_en', 'slug', 'group', 'image'])->values(),
                 'sections' => [
                     'trending' => $this->cards(Product::where('is_trending', true)),
                     'new_arrivals' => $this->cards(Product::where('is_new_arrival', true)),

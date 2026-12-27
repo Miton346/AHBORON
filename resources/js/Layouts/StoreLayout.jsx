@@ -1,19 +1,20 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Logo from '../Components/Logo';
+import PaymentIcons from '../Components/PaymentIcons';
 
 const NAV = [
-    { label: 'পুরুষ', href: '/products?category=men' },
-    { label: 'মহিলা', href: '/products?category=women' },
-    { label: 'লাইফস্টাইল', href: '/products?category=lifestyle' },
-    { label: 'নতুন আগমন', href: '/products?sort=new' },
+    { label: 'Men', href: '/products?category=men' },
+    { label: 'Women', href: '/products?category=women' },
+    { label: 'Lifestyle', href: '/products?category=lifestyle' },
+    { label: 'New Arrivals', href: '/products?sort=new' },
 ];
 
 const SERVICES = [
-    { title: 'দ্রুত ডেলিভারি', text: 'ঢাকায় ২৪ ঘণ্টায়' },
-    { title: 'নিরাপদ পেমেন্ট', text: 'ক্যাশ অন ডেলিভারি ও মোবাইল ব্যাংকিং' },
-    { title: 'সহজ রিটার্ন', text: 'নির্ধারিত সময়ের মধ্যে' },
-    { title: 'কাস্টমার সাপোর্ট', text: 'সপ্তাহের সব দিন' },
+    { title: 'Fast delivery', text: 'Within 24 hours in Dhaka' },
+    { title: 'Secure payment', text: 'Cash on delivery and mobile banking' },
+    { title: 'Easy returns', text: 'Within the return period' },
+    { title: 'Customer support', text: '7 days a week' },
 ];
 
 export default function StoreLayout({ children }) {
@@ -31,7 +32,7 @@ export default function StoreLayout({ children }) {
         <div className="flex min-h-screen flex-col">
             <header className="sticky top-0 z-40 border-b border-beige bg-ivory/95 backdrop-blur">
                 <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
-                    <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="মেনু">
+                    <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
                         <span className="block h-0.5 w-6 bg-brown" />
                         <span className="mt-1.5 block h-0.5 w-6 bg-brown" />
                     </button>
@@ -49,15 +50,15 @@ export default function StoreLayout({ children }) {
                             <input
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
-                                placeholder="পণ্য খুঁজুন"
+                                placeholder="Search products"
                                 className="w-56 rounded-full border border-beige bg-white px-4 py-1.5 text-sm focus:border-champagne focus:outline-none"
                             />
                         </form>
                         <Link href={auth.user ? (auth.user.is_staff ? '/admin' : '/') : '/login'} className="text-sm text-brown">
-                            {auth.user ? auth.user.name.split(' ')[0] : 'লগইন'}
+                            {auth.user ? auth.user.name.split(' ')[0] : 'Login'}
                         </Link>
                         <Link href="/cart" className="relative text-sm text-brown">
-                            কার্ট
+                            Cart
                             {shop.cart_count > 0 && (
                                 <span className="absolute -right-3 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 text-[10px] text-white">
                                     {shop.cart_count}
@@ -96,29 +97,31 @@ export default function StoreLayout({ children }) {
             {waNumber && (
                 <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer"
                     className="fixed bottom-5 right-5 z-50 bg-brown px-4 py-3 text-xs text-ivory shadow-lg">
-                    হোয়াটসঅ্যাপে কথা বলুন
+                    Chat on WhatsApp
                 </a>
             )}
+
+            <PaymentIcons />
 
             <footer className="bg-brown px-4 py-12 text-beige">
                 <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
                     <div>
                         <Logo variant="light" href="/" className="h-10 w-auto" />
-                        <p className="mt-3 text-sm text-beige/80">বাংলাদেশের প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল ব্র্যান্ড।</p>
+                        <p className="mt-3 text-sm text-beige/80">A premium fashion and lifestyle brand from Bangladesh.</p>
                     </div>
                     <div className="text-sm">
-                        <p className="mb-3 font-semibold text-champagne">সহায়তা</p>
-                        <Link href="/contact" className="block py-1">যোগাযোগ</Link>
-                        <Link href="/about" className="block py-1">আমাদের সম্পর্কে</Link>
+                        <p className="mb-3 font-semibold text-champagne">Help</p>
+                        <Link href="/contact" className="block py-1">Contact</Link>
+                        <Link href="/about" className="block py-1">About us</Link>
                     </div>
                     <div className="text-sm">
-                        <p className="mb-3 font-semibold text-champagne">যোগাযোগ</p>
+                        <p className="mb-3 font-semibold text-champagne">Contact</p>
                         {shop.phone && <p>{shop.phone}</p>}
-                        {!shop.phone && <p>অ্যাডমিন সেটিংস থেকে যোগ করুন</p>}
+                        {!shop.phone && <p>Add from admin settings</p>}
                     </div>
                 </div>
                 <p className="mx-auto mt-10 max-w-7xl border-t border-beige/20 pt-6 text-xs text-beige/60">
-                    © {new Date().getFullYear()} AHBORON. সর্বস্বত্ব সংরক্ষিত।
+                    © {new Date().getFullYear()} AHBORON. All rights reserved.
                 </p>
             </footer>
         </div>
