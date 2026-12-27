@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,22 +13,24 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            // One-time database setup. Remove SETUP_TOKEN from the environment after use.
-            \Illuminate\Support\Facades\Route::get('/setup/{token}', function (string $token) {
+            Route::get('/setup/{token}', function (string $token) {
                 $secret = (string) env('SETUP_TOKEN');
                 abort_unless(strlen($secret) >= 16 && hash_equals($secret, $token), 404);
-
-                \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-                $output = \Illuminate\Support\Facades\Artisan::output();
-                \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-                $output .= \Illuminate\Support\Facades\Artisan::output();
-
+                set_time_limit(0);
+                $output = '';
+                try {
+                    foreach (['migrate', 'db:seed'] as $command) {
+                        Artisan::call($command, ['--force' => true]);
+                        $output .= Artisan::output();
+                    }
+                } catch (\Throwable $e) {
+                    $output .= "\nERROR: ".$e->getMessage()."\n".$e->getFile().':'.$e->getLine();
+                }
                 return response($output, 200, ['Content-Type' => 'text/plain']);
             });
         },
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Wasmer terminates HTTPS at its proxy.
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [
             \App\Http\Middleware\SecurityHeaders::class,
