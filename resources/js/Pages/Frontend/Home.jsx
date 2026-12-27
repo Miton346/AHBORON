@@ -48,19 +48,15 @@ function PromoBlock({ banners }) {
 function CategoryBlock({ categories, title }) {
     if (!categories.length) return null;
     return (
-        <section className="mx-auto max-w-7xl px-4 py-14">
-            <h2 className="mb-8 text-center font-serif text-2xl text-brown">{title}</h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <section className="mx-auto w-full max-w-7xl py-8">
+            <h2 className="mb-4 px-4 font-serif text-2xl text-brown">{title}</h2>
+            <div className="flex snap-x gap-3 overflow-x-auto px-4 pb-3">
                 {categories.map((c) => (
-                    <Link key={c.id} href={`/products?category=${c.slug}`} className="group relative aspect-[4/5] overflow-hidden rounded-lg bg-beige">
-                        <ProductImage src={c.image} alt={(c.name_en || c.name_bn)} className="img-zoom h-full w-full" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-brown-dark/80 via-brown-dark/10 to-transparent opacity-80 transition duration-500 group-hover:opacity-100" />
-                        <div className="absolute inset-x-0 bottom-0 p-4 text-left text-ivory">
-                            <p className="font-serif text-lg leading-tight">{(c.name_en || c.name_bn)}</p>
-                            <span className="mt-1 inline-flex items-center gap-1.5 text-xs tracking-wide text-champagne-light opacity-0 transition duration-500 group-hover:opacity-100">
-                                Shop now <ArrowIcon width={14} height={14} />
-                            </span>
+                    <Link key={c.id} href={`/products?category=${c.slug}`} className="group w-24 shrink-0 snap-start text-center md:w-36">
+                        <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-beige">
+                            <ProductImage src={c.image} alt={(c.name_en || c.name_bn)} className="img-zoom h-full w-full" />
                         </div>
+                        <p className="mt-2 text-xs font-semibold text-brown md:text-sm">{c.name_en || c.name_bn}</p>
                     </Link>
                 ))}
             </div>

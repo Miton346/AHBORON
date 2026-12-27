@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Logo from '../Components/Logo';
+import BottomNav from '../Components/BottomNav';
 import PaymentIcons from '../Components/PaymentIcons';
 
 const NAV = [
@@ -29,7 +30,9 @@ export default function StoreLayout({ children }) {
     };
 
     return (
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col pb-16 md:pb-0">
+            <p className="bg-brown px-4 py-2 text-center text-xs font-semibold text-ivory">Cash on Delivery available all over Bangladesh</p>
+            <BottomNav />
             <header className="sticky top-0 z-40 border-b border-beige bg-ivory/95 backdrop-blur">
                 <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
                     <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">

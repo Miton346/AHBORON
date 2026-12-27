@@ -52,9 +52,9 @@ export default function Show({ product, related }) {
                     <span className="text-brown">{product.name}</span>
                 </nav>
 
-                <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+                <div className="grid gap-6 sm:grid-cols-12 lg:gap-14">
                     {/* Gallery */}
-                    <div className="lg:col-span-7">
+                    <div className="sm:col-span-7">
                         <div className="flex flex-col-reverse gap-4 md:flex-row">
                             {images.length > 1 && (
                                 <div className="flex gap-3 overflow-x-auto md:w-20 md:flex-col md:overflow-y-auto" role="tablist" aria-label="ছবির থাম্বনেইল">
@@ -95,7 +95,7 @@ export default function Show({ product, related }) {
                     </div>
 
                     {/* Buying panel */}
-                    <div className="lg:col-span-5">
+                    <div className="sm:col-span-5">
                         <p className="text-xs font-medium uppercase tracking-[0.25em] text-champagne-dark">{product.category}</p>
                         <h1 className="mt-3 font-serif text-3xl leading-tight text-brown md:text-4xl">{product.name}</h1>
 
