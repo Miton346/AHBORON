@@ -2,15 +2,15 @@
 
 @theme {
     --color-ivory: #FFFFFF;
-    --color-cream: #FDF3F5;
+    --color-cream: #FCE9EF;
     --color-beige: #F2DDE3;
     --color-champagne: #D9859B;
-    --color-champagne-dark: #B84A68;
-    --color-brown: #5C2236;
-    --color-brown-dark: #3D1423;
-    --color-brown-soft: #8E6D77;
+    --color-champagne-dark: #B5476A;
+    --color-brown: #5A1F2E;
+    --color-brown-dark: #2A1420;
+    --color-brown-soft: #6B6B6B;
     --color-champagne-light: #F6CBD6;
-    --font-sans: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-sans: "Nunito", "Noto Sans Bengali", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
 }
 
 body {

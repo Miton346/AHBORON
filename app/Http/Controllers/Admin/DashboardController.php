@@ -42,7 +42,29 @@ class DashboardController extends Controller
             ->map(fn ($o) => ['id' => $o->id, 'order_number' => $o->order_number, 'customer_name' => $o->customer_name,
                 'total' => (float) $o->total, 'status' => $o->status, 'at' => $o->created_at->format('d M, h:i A')]);
 
+        $since = now()->subDays(29)->startOfDay();
+        $live = fn () => Order::whereNotIn('status', ['cancelled', 'returned']);
+        $sum = fn (int $days) => (float) $live()->where('created_at', '>=', now()->subDays($days - 1)->startOfDay())->sum('total');
+        $byDay = $live()->where('created_at', '>=', now()->subDays(13)->startOfDay())
+            ->selectRaw('DATE(created_at) as d, SUM(total) as total')->groupBy('d')->pluck('total', 'd');
+
         return Inertia::render('Admin/Dashboard', [
+            'kpi' => [
+                'today' => $sum(1), 'week' => $sum(7), 'month' => $sum(30),
+                'pending' => Order::where('status', 'pending')->count(),
+                'delivered' => Order::where('status', 'delivered')->where('created_at', '>=', $since)->count(),
+                'cancelled' => Order::where('status', 'cancelled')->where('created_at', '>=', $since)->count(),
+                'low' => ProductVariant::where('stock_quantity', '>', 0)->whereColumn('stock_quantity', '<=', 'low_stock_threshold')->count(),
+                'out' => ProductVariant::where('stock_quantity', '<=', 0)->count(),
+            ],
+            'chart' => collect(range(13, 0))->map(fn ($n) => [
+                'day' => now()->subDays($n)->format('d M'),
+                'total' => (float) ($byDay[now()->subDays($n)->toDateString()] ?? 0),
+            ])->values(),
+            'top' => DB::table('order_items')->join('orders', 'orders.id', '=', 'order_items.order_id')
+                ->whereNotIn('orders.status', ['cancelled', 'returned'])->where('orders.created_at', '>=', $since)
+                ->selectRaw('order_items.product_name as name, SUM(order_items.quantity) as units, SUM(order_items.line_total) as revenue')
+                ->groupBy('order_items.product_name')->orderByDesc('revenue')->limit(5)->get(),
             'stats' => [
                 'total_revenue' => round($revenue, 2),
                 'total_orders' => (clone $countable)->count(),

@@ -4,7 +4,7 @@ const ITEMS = [
     ['Home', '/', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'],
     ['Shop', '/products', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
     ['Cart', '/cart', 'M5 8h14l-1 12H6zM9 9V6a3 3 0 0 1 6 0v3'],
-    ['Account', '/login', 'M12 4a4 4 0 1 0 .1 0zM4 21c0-10 16-10 16 0'],
+    ['Account', '/account', 'M12 4a4 4 0 1 0 .1 0zM4 21c0-10 16-10 16 0'],
 ];
 
 export default function BottomNav() {

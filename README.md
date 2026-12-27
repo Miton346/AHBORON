@@ -77,3 +77,23 @@ Run `php artisan test`. Tests cover admin access rules, checkout totals, zone de
 - Product photos and campaign banner photography. I cannot source licensed photos. Upload them in the admin panel; until then, products show "ছবি শীঘ্রই আসছে" and the hero shows the brand panel.
 - Homepage category cards without an image show as placeholders. Upload a category image in Admin > Categories.
 - Visual review on phones and desktop has not been done. Please check the layout on a real device.
+
+## Day-to-day use
+- Add a product: Admin > Products > create, then upload photos on the product.
+- Replace a photo: Admin > Products > edit.
+- Receipt template: resources/views/pdf/receipt.blade.php
+- Payment numbers: BKASH_MERCHANT_NUMBER, NAGAD_MERCHANT_NUMBER, ROCKET_MERCHANT_NUMBER
+- SMS and courier services are not integrated yet.
+
+## Wasmer
+- Required variables: APP_KEY, APP_URL, FILESYSTEM_DISK=public, ADMIN_EMAIL, ADMIN_PASSWORD. Enable MySQL.
+- Leave build and install commands off.
+- Remove SETUP_TOKEN after the first setup. Running setup again can overwrite product edits.
+- Uploaded files may be lost on redeploy. Test this before uploading many photos.
+
+## cPanel shared hosting
+1. PHP 8.2+ and a MySQL database.
+2. Upload the project outside public_html and point the domain's document root at the `public` folder.
+3. Create `.env` from `.env.example`, set APP_DEBUG=false and the database values.
+4. Run `composer install --no-dev`, `npm install && npm run build`, `php artisan key:generate`, `php artisan migrate --seed --force`, `php artisan storage:link`.
+5. The original public/.htaccess (with hidden-file blocking and security headers) can be restored from git history.

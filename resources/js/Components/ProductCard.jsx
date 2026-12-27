@@ -1,8 +1,17 @@
 import { Link } from '@inertiajs/react';
+import { useState } from 'react';
 import Price from './Price';
 import ProductImage from './ProductImage';
 
 export default function ProductCard({ product }) {
+    const [liked, setLiked] = useState(() => {
+        try { return localStorage.getItem(`wish:${product.id}`) === '1'; } catch { return false; }
+    });
+    const toggle = (e) => {
+        e.preventDefault();
+        setLiked(!liked);
+        try { localStorage.setItem(`wish:${product.id}`, liked ? '0' : '1'); } catch { /* storage unavailable */ }
+    };
     const price = Number(product.price);
     const regular = Number(product.regular_price);
     const off = regular > price ? Math.round((1 - price / regular) * 100) : 0;
@@ -12,6 +21,7 @@ export default function ProductCard({ product }) {
             {off > 0 && (
                 <span className="absolute left-2 top-2 z-10 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-bold text-white">-{off.toLocaleString('bn-BD')}%</span>
             )}
+            <button onClick={toggle} aria-label="Wishlist" aria-pressed={liked} className="absolute right-2 top-2 z-10 h-8 w-8 rounded-full bg-white/85 text-champagne-dark backdrop-blur transition active:scale-90">{liked ? '♥' : '♡'}</button>
             <div className="aspect-[3/4] overflow-hidden bg-cream">
                 <ProductImage src={product.image} alt={product.name} className="img-zoom h-full w-full" />
             </div>

@@ -10,6 +10,7 @@
     <meta name="theme-color" content="#4A2F1E">
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     @inertiaHead
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body class="bg-ivory font-sans text-brown antialiased">
     @inertia

@@ -9,6 +9,11 @@ const ORDER_STATUS = { pending: 'অপেক্ষমাণ', confirmed: 'ন�
 export default function Receipt({ order }) {
     return (
         <StoreLayout>
+            <div className="px-4 pt-8 text-center">
+                <p className="mx-auto flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">✓</p>
+                <h1 className="mt-3 text-2xl font-extrabold text-brown">Thank you, {order.customer_name}!</h1>
+                <a href={`/orders/${order.order_number}/receipt.pdf`} className="mt-3 inline-block rounded-full bg-champagne-dark px-5 py-2.5 text-sm font-bold text-white">Download receipt (PDF)</a>
+            </div>
             <div className="mx-auto max-w-3xl px-4 py-12">
                 <div className="bg-white p-8 shadow-sm print:shadow-none md:p-10">
                     <div className="flex flex-wrap items-start justify-between gap-6 border-b border-beige pb-6">

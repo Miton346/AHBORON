@@ -24,6 +24,11 @@ export default function Checkout({ districts, zones, upazilas, payment_methods }
 
     return (
         <StoreLayout>
+            <ol className="flex justify-center gap-2 px-3 pt-4 text-xs font-bold">
+                {['Cart', 'Delivery', 'Payment', 'Confirmation'].map((t, n) => (
+                    <li key={t} className={`rounded-full px-3 py-1 ${n === 1 || n === 2 ? 'bg-champagne-dark text-white' : 'bg-cream text-brown'}`}>{n + 1}. {t}</li>
+                ))}
+            </ol>
             <form onSubmit={submit} className="mx-auto grid max-w-7xl gap-10 px-4 py-10 lg:grid-cols-3">
                 <div className="space-y-10 lg:col-span-2">
                     <section>

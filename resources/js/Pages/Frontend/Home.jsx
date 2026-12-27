@@ -2,6 +2,8 @@ import { Link } from '@inertiajs/react';
 import StoreLayout from '../../Layouts/StoreLayout';
 import ProductCard from '../../Components/ProductCard';
 import ProductImage from '../../Components/ProductImage';
+import HomeShowcase from '../../Components/HomeShowcase';
+import DefaultHero from '../../Components/DefaultHero';
 import HeroCarousel from '../../Components/HeroCarousel';
 import Button from '../../Components/Button';
 import { ArrowIcon } from '../../Components/Icons';
@@ -11,7 +13,7 @@ const PRODUCT_SECTIONS = ['trending', 'new_arrivals', 'best_sellers', 'featured'
 /** Renders the homepage in the order and visibility the admin set in the Homepage Builder. */
 const TITLES = { categories: 'Shop by category', newsletter: 'Stay updated', trending: 'Trending', new_arrivals: 'New arrivals', best_sellers: 'Best sellers', featured: 'Featured' };
 
-export default function Home({ layout, banners, categories, sections }) {
+export default function Home({ layout, banners, categories, sections, themed }) {
     return (
         <StoreLayout>
             {layout.map((block) => {
@@ -24,12 +26,25 @@ export default function Home({ layout, banners, categories, sections }) {
                 }
                 return null;
             })}
+            <HomeShowcase themed={themed} />
         </StoreLayout>
     );
 }
 
 function HeroBlock({ banners }) {
-    return <HeroCarousel banners={banners} />;
+    return (
+        <>
+            {banners.length ? <HeroCarousel banners={banners} /> : <DefaultHero />}
+            <ul className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 px-3 pt-4 md:grid-cols-4">
+                {['Cash on Delivery', '7-Day Easy Returns', 'Authentic Products', 'Fast Delivery'].map((t) => (
+                    <li key={t} className="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white p-3 text-xs font-bold text-brown shadow-sm">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream text-champagne-dark">✓</span>
+                        {t}
+                    </li>
+                ))}
+            </ul>
+        </>
+    );
 }
 
 function PromoBlock({ banners }) {

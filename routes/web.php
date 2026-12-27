@@ -124,6 +124,26 @@ Route::prefix('admin')->middleware(['auth', 'admin.access'])->name('admin.')->gr
 
 require __DIR__.'/auth.php';
 
+Route::get('/account', function (\Illuminate\Http\Request $request) {
+    $user = $request->user();
+
+    return \Inertia\Inertia::render('Frontend/Account', [
+        'user' => ['name' => $user->name, 'email' => $user->email],
+        'orders' => \App\Models\Order::where('user_id', $user->id)->latest()->limit(30)->get()
+            ->map(fn ($o) => ['number' => $o->order_number, 'status' => $o->status, 'total' => (float) $o->total, 'date' => $o->created_at->format('d M Y')]),
+    ]);
+})->middleware('auth')->name('account');
+
+// Same ownership rule as the receipt page.
+Route::get('/orders/{orderNumber}/receipt.pdf', function (\Illuminate\Http\Request $request, string $orderNumber) {
+    $order = \App\Models\Order::where('order_number', $orderNumber)->firstOrFail();
+    $owns = ($request->user() && $order->user_id === $request->user()->id)
+        || in_array($order->order_number, (array) $request->session()->get('guest_orders', []), true);
+    abort_unless($owns, 404);
+
+    return app()->call([app(\App\Http\Controllers\Admin\OrderController::class), 'receipt'], ['order' => $order]);
+});
+
 // Serves uploaded photos when the host has no public/storage symlink.
 \Illuminate\Support\Facades\Route::get('/storage/{path}', function (string $path) {
     $disk = \Illuminate\Support\Facades\Storage::disk('public');
@@ -131,3 +151,30 @@ require __DIR__.'/auth.php';
 
     return $disk->response($path);
 })->where('path', '.*');
+
+Route::prefix('admin')->middleware(['auth', 'admin.access', 'role:super-admin|admin'])->group(function () {
+    Route::get('/inbox', fn () => \Inertia\Inertia::render('Admin/Inbox', [
+        'reviews' => \App\Models\Review::latest()->limit(50)->get(['id', 'reviewer_name', 'rating', 'body', 'is_approved']),
+        'messages' => \App\Models\ContactMessage::latest()->limit(50)->get(['id', 'name', 'mobile', 'body', 'status']),
+        'subscribers' => \App\Models\NewsletterSubscriber::latest()->limit(100)->pluck('email'),
+    ]));
+    Route::patch('/inbox/reviews/{review}', function (\App\Models\Review $review) {
+        $review->update(['is_approved' => ! $review->is_approved]);
+
+        return back();
+    });
+    Route::post('/inbox/cache', function () {
+        \Illuminate\Support\Facades\Cache::flush();
+
+        return back()->with('success', 'Cache cleared.');
+    });
+    Route::get('/inbox/subscribers.csv', fn () => response()->streamDownload(function () {
+        $out = fopen('php://output', 'w');
+        fputcsv($out, ['email']);
+        foreach (\App\Models\NewsletterSubscriber::pluck('email') as $email) {
+            // Stop spreadsheet apps from running a value as a formula.
+            fputcsv($out, [preg_match('/^[=+\-@]/', $email) ? "'".$email : $email]);
+        }
+        fclose($out);
+    }, 'subscribers.csv'));
+});

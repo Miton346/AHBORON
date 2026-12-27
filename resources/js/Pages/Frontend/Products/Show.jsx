@@ -1,5 +1,5 @@
 import { useForm, router, Link } from '@inertiajs/react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import StoreLayout from '../../../Layouts/StoreLayout';
 import Price from '../../../Components/Price';
 import ProductImage from '../../../Components/ProductImage';
@@ -26,6 +26,11 @@ export default function Show({ product, related }) {
     const selected = product.variants.find((v) => v.id === variantId);
     const images = product.images.length ? product.images : [{ path: null, alt: product.name }];
     const img = images[active];
+    useEffect(() => {
+        if (zoom || images.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        const t = setTimeout(() => setActive((active + 1) % images.length), 3500);
+        return () => clearTimeout(t);
+    }, [active, zoom, images.length]);
 
     const discount = useMemo(
         () => (product.regular_price > product.price ? Math.round((1 - product.price / product.regular_price) * 100) : 0),

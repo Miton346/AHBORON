@@ -15,7 +15,7 @@ class HomeController extends Controller
 {
     public function __invoke(): Response
     {
-        $data = Cache::remember('storefront.home', 300, function () {
+        $data = Cache::remember('storefront.home.v2', 300, function () {
             $now = now();
             $bannersFor = fn (string $position) => Banner::where('position', $position)
                 ->where('is_active', true)
@@ -36,6 +36,11 @@ class HomeController extends Controller
                 ],
                 'categories' => Category::where('is_active', true)->whereNull('parent_id')
                     ->orderBy('sort_order')->get(['id', 'name_bn', 'name_en', 'slug', 'group', 'image'])->values(),
+                'themed' => Category::where('is_active', true)->get(['id', 'group'])->groupBy('group')
+                    ->map(fn ($cats, $group) => [
+                        'group' => $group,
+                        'products' => $this->cards(Product::whereIn('category_id', $cats->pluck('id'))),
+                    ])->values(),
                 'sections' => [
                     'trending' => $this->cards(Product::where('is_trending', true)),
                     'new_arrivals' => $this->cards(Product::where('is_new_arrival', true)),

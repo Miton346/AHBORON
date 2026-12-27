@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 const GROUPS = [
-    ['Overview', [['Dashboard', '', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'], ['Reports', 'reports', 'M4 18l6-6 4 4 6-8M15 8h5v5']]],
+    ['Overview', [['Dashboard', '', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'], ['Reports', 'reports', 'M4 18l6-6 4 4 6-8M15 8h5v5'], ['Inbox', 'inbox', 'M4 5h16v14H4zM4 7l8 6 8-6']]],
     ['Sales', [['Orders', 'orders', 'M3 4h3l2 11h10l2-8H7M9 20h.1M17 20h.1'], ['Customers', 'customers', 'M9 4a4 4 0 1 0 .1 0zM2 20c0-9 14-9 14 0M17 5a3 3 0 0 1 0 6M22 20c0-4-2-6-5-6'], ['Payments', 'payments', 'M3 6h18v12H3zM3 10h18'], ['Coupons', 'coupons', 'M5 19L19 5M7 7h.1M17 17h.1'], ['Delivery', 'delivery', 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19h.1M17 19h.1']]],
     ['Catalog', [['Products', 'products', 'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10'], ['Categories', 'categories', 'M3 6h7l2 2h9v11H3z'], ['Brands', 'brands', 'M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z'], ['Inventory', 'inventory', 'M4 4h16v5H4zM5 9v11h14V9M10 13h4'], ['Suppliers', 'suppliers', 'M4 21V8l8-5 8 5v13M9 21v-6h6v6'], ['Purchases', 'purchases', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6']]],
     ['Content', [['Homepage', 'homepage', 'M4 4h16v16H4zM4 10h16M10 10v10'], ['Banners', 'banners', 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6']]],
