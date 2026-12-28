@@ -1,24 +1,37 @@
 import { Link, usePage } from '@inertiajs/react';
+import { Icon } from './StoreIcons';
 
-const ITEMS = [
-    ['Home', '/', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'],
-    ['Shop', '/products', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
-    ['Cart', '/cart', 'M5 8h14l-1 12H6zM9 9V6a3 3 0 0 1 6 0v3'],
-    ['Account', '/account', 'M12 4a4 4 0 1 0 .1 0zM4 21c0-10 16-10 16 0'],
-];
+const tabClass = (active) =>
+    `flex flex-col items-center gap-1 py-2 text-[11px] transition ${active ? 'font-semibold text-brown' : 'text-brown-soft'}`;
 
-export default function BottomNav() {
-    const { url } = usePage();
+/** Fixed mobile bottom bar: Home, Categories, Cart, Account. */
+export default function BottomNav({ onCategories }) {
+    const { url, shop } = usePage().props;
     const path = url.split('?')[0];
 
     return (
-        <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 rounded-t-2xl border-t border-beige bg-white pb-[env(safe-area-inset-bottom)] shadow-lg md:hidden">
-            {ITEMS.map(([label, href, d]) => (
-                <Link key={label} href={href} className={`flex flex-col items-center gap-1 py-2 text-xs ${path === href ? 'font-bold text-brown' : 'text-brown-soft'}`}>
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={d} /></svg>
-                    {label}
-                </Link>
-            ))}
+        <nav aria-label="Mobile navigation"
+            className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-beige bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(41,37,43,0.06)] backdrop-blur md:hidden">
+            <Link href="/" className={tabClass(path === '/')}>
+                <Icon name="home" className="h-5 w-5" />Home
+            </Link>
+            <button type="button" onClick={onCategories} className={tabClass(false)}>
+                <Icon name="grid" className="h-5 w-5" />Categories
+            </button>
+            <Link href="/cart" className={`${tabClass(path === '/cart')} relative`}>
+                <span className="relative">
+                    <Icon name="bag" className="h-5 w-5" />
+                    {shop.cart_count > 0 && (
+                        <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 text-[10px] font-semibold text-white">
+                            {shop.cart_count}
+                        </span>
+                    )}
+                </span>
+                Cart
+            </Link>
+            <Link href="/account" className={tabClass(path === '/account')}>
+                <Icon name="user" className="h-5 w-5" />Account
+            </Link>
         </nav>
     );
 }

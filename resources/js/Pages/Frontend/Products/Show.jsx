@@ -9,7 +9,7 @@ import { formatTaka } from '../../../Utils/money';
 import { CartIcon, HeartIcon, BagIcon, TruckIcon, ShieldIcon, ReturnIcon, StarIcon, RulerIcon, ChevronLeft, ChevronRight } from '../../../Components/Icons';
 
 const SIZE_GUIDE = [
-    ['সাইজ', 'বুক (ইঞ্চি)', 'কোমর (ইঞ্চি)', 'লম্বা (ইঞ্চি)'],
+    ['Size', 'Chest (in)', 'Waist (in)', 'Length (in)'],
     ['S', '36', '30', '28'],
     ['M', '38', '32', '29'],
     ['L', '40', '34', '30'],
@@ -49,8 +49,8 @@ export default function Show({ product, related }) {
     return (
         <StoreLayout>
             <div className="mx-auto max-w-7xl px-4 py-8 md:py-12">
-                <nav className="mb-8 text-xs tracking-wide text-brown-soft" aria-label="ব্রেডক্রাম্ব">
-                    <Link href="/" className="hover:text-champagne-dark">হোম</Link>
+                <nav className="mb-8 text-xs tracking-wide text-brown-soft" aria-label="Breadcrumb">
+                    <Link href="/" className="hover:text-champagne-dark">Home</Link>
                     <span className="mx-2">/</span>
                     <Link href={`/products?category=${product.category_slug}`} className="hover:text-champagne-dark">{product.category}</Link>
                     <span className="mx-2">/</span>
@@ -62,7 +62,7 @@ export default function Show({ product, related }) {
                     <div className="sm:col-span-7">
                         <div className="flex flex-col-reverse gap-4 md:flex-row">
                             {images.length > 1 && (
-                                <div className="flex gap-3 overflow-x-auto md:w-20 md:flex-col md:overflow-y-auto" role="tablist" aria-label="ছবির থাম্বনেইল">
+                                <div className="flex gap-3 overflow-x-auto md:w-20 md:flex-col md:overflow-y-auto" role="tablist" aria-label="Image thumbnails">
                                     {images.map((im, i) => (
                                         <button
                                             key={i}
@@ -82,17 +82,17 @@ export default function Show({ product, related }) {
                                     onClick={() => setZoom(!zoom)}
                                 >
                                     <ProductImage src={img?.path} alt={img?.alt || product.name} className={`h-full w-full transition duration-700 ease-out ${zoom ? 'scale-150' : 'scale-100'}`} />
-                                    {!img?.path && <p className="absolute inset-x-0 bottom-6 text-center text-xs text-brown-soft">এই পণ্যের ছবি শীঘ্রই যুক্ত হবে</p>}
+                                    {!img?.path && <p className="absolute inset-x-0 bottom-6 text-center text-xs text-brown-soft">Photo coming soon</p>}
                                 </div>
                                 {discount > 0 && (
                                     <span className="absolute left-4 top-4 rounded-full bg-champagne px-3 py-1 text-xs font-semibold tracking-wide text-brown-dark shadow">
-                                        -{discount}% ছাড়
+                                        -{discount}% off
                                     </span>
                                 )}
                                 {images.length > 1 && (
                                     <div className="absolute bottom-4 right-4 flex gap-2 md:hidden">
-                                        <button onClick={() => setActive((active - 1 + images.length) % images.length)} aria-label="আগের ছবি" className="rounded-full bg-ivory/90 p-2 text-brown"><ChevronLeft /></button>
-                                        <button onClick={() => setActive((active + 1) % images.length)} aria-label="পরের ছবি" className="rounded-full bg-ivory/90 p-2 text-brown"><ChevronRight /></button>
+                                        <button onClick={() => setActive((active - 1 + images.length) % images.length)} aria-label="Previous image" className="rounded-full bg-ivory/90 p-2 text-brown"><ChevronLeft /></button>
+                                        <button onClick={() => setActive((active + 1) % images.length)} aria-label="Next image" className="rounded-full bg-ivory/90 p-2 text-brown"><ChevronRight /></button>
                                     </div>
                                 )}
                             </div>
@@ -108,7 +108,7 @@ export default function Show({ product, related }) {
                             <span className="flex text-champagne-dark">
                                 {[1, 2, 3, 4, 5].map((n) => <StarIcon key={n} filled={n <= Math.round(product.rating)} />)}
                             </span>
-                            <span>{product.review_count > 0 ? `${product.rating} (${product.review_count} রিভিউ)` : 'এখনো কোনো রিভিউ নেই'}</span>
+                            <span>{product.review_count > 0 ? `${product.rating} (${product.review_count} reviews)` : 'No reviews yet'}</span>
                             <span className="text-brown-soft/60">·</span>
                             <span className="text-xs">SKU: {product.sku}</span>
                         </div>
@@ -119,16 +119,16 @@ export default function Show({ product, related }) {
                                 {discount > 0 && <span className="text-base text-brown-soft line-through">{formatTaka(product.regular_price)}</span>}
                             </div>
                             <p className={`mt-3 text-sm ${outOfStock ? 'text-red-700' : 'text-brown-soft'}`}>
-                                {outOfStock ? 'এই সাইজটি এখন স্টকে নেই' : selected.stock <= 5 ? `মাত্র ${selected.stock}টি বাকি আছে` : 'স্টকে আছে'}
+                                {outOfStock ? 'This size is out of stock' : selected.stock <= 5 ? `Only ${selected.stock} left` : 'In stock'}
                             </p>
                         </div>
 
                         {hasSizes && (
                             <div className="mt-6">
                                 <div className="mb-3 flex items-center justify-between">
-                                    <p className="text-sm font-medium text-brown">সাইজ নির্বাচন করুন</p>
+                                    <p className="text-sm font-medium text-brown">Select size</p>
                                     <button onClick={() => setGuide(true)} className="inline-flex items-center gap-1.5 text-xs text-champagne-dark underline-offset-4 hover:underline">
-                                        <RulerIcon width={14} height={14} /> সাইজ গাইড
+                                        <RulerIcon width={14} height={14} /> Size guide
                                     </button>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
@@ -140,7 +140,7 @@ export default function Show({ product, related }) {
                                             aria-pressed={v.id === variantId}
                                             className={`min-w-12 rounded-md border px-4 py-2.5 text-sm transition duration-300 ${v.id === variantId ? 'border-brown bg-brown text-ivory shadow-sm' : 'border-beige bg-white text-brown hover:border-champagne'} disabled:cursor-not-allowed disabled:line-through disabled:opacity-40`}
                                         >
-                                            {v.size || 'একক'}
+                                            {v.size || 'One size'}
                                         </button>
                                     ))}
                                 </div>
@@ -149,29 +149,29 @@ export default function Show({ product, related }) {
 
                         <form onSubmit={addToCart} className="mt-8 space-y-4">
                             <div className="flex items-center gap-4">
-                                <span className="text-sm font-medium text-brown">পরিমাণ</span>
+                                <span className="text-sm font-medium text-brown">Quantity</span>
                                 <div className="flex items-center rounded-md border border-beige bg-white">
-                                    <button type="button" aria-label="কমান" onClick={() => setData('quantity', Math.max(1, data.quantity - 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">−</button>
+                                    <button type="button" aria-label="Decrease" onClick={() => setData('quantity', Math.max(1, data.quantity - 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">−</button>
                                     <span className="min-w-10 text-center text-sm" aria-live="polite">{data.quantity}</span>
-                                    <button type="button" aria-label="বাড়ান" onClick={() => setData('quantity', Math.min(maxQty, data.quantity + 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">+</button>
+                                    <button type="button" aria-label="Increase" onClick={() => setData('quantity', Math.min(maxQty, data.quantity + 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">+</button>
                                 </div>
                             </div>
 
                             <Button type="submit" variant="primary" className="btn-block py-4 text-base" disabled={processing || outOfStock} icon={<CartIcon />}>
-                                কার্টে যোগ করুন
+                                Add to cart
                             </Button>
                             <div className="grid grid-cols-2 gap-3">
-                                <Button variant="gold" onClick={buyNow} disabled={processing || outOfStock} icon={<BagIcon />}>এখনই কিনুন</Button>
+                                <Button variant="gold" onClick={buyNow} disabled={processing || outOfStock} icon={<BagIcon />}>Buy now</Button>
                                 <Button variant="outline" onClick={toggleWishlist} icon={<HeartIcon fill={product.in_wishlist ? 'currentColor' : 'none'} />}>
-                                    {product.in_wishlist ? 'উইশলিস্টে আছে' : 'উইশলিস্টে যোগ করুন'}
+                                    {product.in_wishlist ? 'In wishlist' : 'Add to wishlist'}
                                 </Button>
                             </div>
                         </form>
 
                         <div className="mt-10 grid grid-cols-1 gap-4 rounded-lg bg-cream p-5 text-sm text-brown-soft">
-                            <div className="flex gap-3"><TruckIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">ডেলিভারি:</span> ঢাকায় ১-২ কর্মদিবস, ঢাকার বাইরে ৩-৫ কর্মদিবস। ডেলিভারি চার্জ জেলা অনুযায়ী চেকআউটে দেখানো হয়।</p></div>
-                            <div className="flex gap-3"><ReturnIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">রিটার্ন:</span> অব্যবহৃত ও অক্ষত অবস্থায় নির্ধারিত সময়ের মধ্যে রিটার্ন গ্রহণযোগ্য।</p></div>
-                            <div className="flex gap-3"><ShieldIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">নিরাপদ কেনাকাটা:</span> ক্যাশ অন ডেলিভারি বা মোবাইল ব্যাংকিং।</p></div>
+                            <div className="flex gap-3"><TruckIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Delivery:</span> Dhaka: 1–2 working days; outside Dhaka: 3–5 working days. The delivery charge is shown at checkout based on your district.</p></div>
+                            <div className="flex gap-3"><ReturnIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Returns:</span> Unused items in original condition can be returned within the return period.</p></div>
+                            <div className="flex gap-3"><ShieldIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Secure shopping:</span> Cash on delivery or mobile banking.</p></div>
                         </div>
                     </div>
                 </div>
@@ -179,11 +179,11 @@ export default function Show({ product, related }) {
                 {/* Details */}
                 <div className="mt-16 grid gap-12 border-t border-beige pt-12 lg:grid-cols-3">
                     <section className="lg:col-span-2">
-                        <h2 className="font-serif text-2xl text-brown">পণ্যের বিবরণ</h2>
-                        <p className="mt-4 whitespace-pre-line leading-8 text-brown-soft">{product.description || 'বিবরণ শীঘ্রই যুক্ত হবে।'}</p>
+                        <h2 className="font-serif text-2xl text-brown">Product details</h2>
+                        <p className="mt-4 whitespace-pre-line leading-8 text-brown-soft">{product.description || 'Description coming soon.'}</p>
                     </section>
                     <section>
-                        <h2 className="font-serif text-2xl text-brown">স্পেসিফিকেশন</h2>
+                        <h2 className="font-serif text-2xl text-brown">Specifications</h2>
                         {product.specifications.length > 0 ? (
                             <dl className="mt-4 divide-y divide-beige text-sm">
                                 {product.specifications.map((s, i) => (
@@ -193,15 +193,15 @@ export default function Show({ product, related }) {
                                     </div>
                                 ))}
                             </dl>
-                        ) : <p className="mt-4 text-sm text-brown-soft">স্পেসিফিকেশন শীঘ্রই যুক্ত হবে।</p>}
+                        ) : <p className="mt-4 text-sm text-brown-soft">Specifications coming soon.</p>}
                     </section>
                 </div>
 
                 {/* Reviews */}
                 <section className="mt-16">
-                    <h2 className="font-serif text-2xl text-brown">কাস্টমার রিভিউ</h2>
+                    <h2 className="font-serif text-2xl text-brown">Customer reviews</h2>
                     {product.reviews.length === 0 ? (
-                        <p className="mt-4 text-sm text-brown-soft">এই পণ্যের জন্য এখনো কোনো রিভিউ নেই। কেনার পর আপনার মতামত জানাতে পারবেন।</p>
+                        <p className="mt-4 text-sm text-brown-soft">No reviews for this product yet. You can share your feedback after purchase.</p>
                     ) : (
                         <div className="mt-6 grid gap-4 md:grid-cols-2">
                             {product.reviews.map((r, i) => (
@@ -218,8 +218,8 @@ export default function Show({ product, related }) {
                 {related.length > 0 && (
                     <section className="mt-20">
                         <div className="mb-8 flex items-end justify-between">
-                            <h2 className="font-serif text-2xl text-brown">আরও দেখুন</h2>
-                            <Button variant="ghost" href={`/products?category=${product.category_slug}`}>সব দেখুন</Button>
+                            <h2 className="font-serif text-2xl text-brown">You may also like</h2>
+                            <Button variant="ghost" href={`/products?category=${product.category_slug}`}>View all</Button>
                         </div>
                         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
                             {related.map((p) => <ProductCard key={p.id} product={{ ...p, regular_price: p.price, in_stock: true }} />)}
@@ -229,11 +229,11 @@ export default function Show({ product, related }) {
             </div>
 
             {guide && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-brown-dark/60 p-4" role="dialog" aria-modal="true" aria-label="সাইজ গাইড" onClick={() => setGuide(false)}>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-brown-dark/60 p-4" role="dialog" aria-modal="true" aria-label="Size guide" onClick={() => setGuide(false)}>
                     <div className="w-full max-w-lg rounded-lg bg-ivory p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
                         <div className="mb-4 flex items-center justify-between">
-                            <h3 className="font-serif text-xl text-brown">সাইজ গাইড</h3>
-                            <button onClick={() => setGuide(false)} className="text-brown-soft hover:text-brown" aria-label="বন্ধ করুন">✕</button>
+                            <h3 className="font-serif text-xl text-brown">Size guide</h3>
+                            <button onClick={() => setGuide(false)} className="text-brown-soft hover:text-brown" aria-label="Close">✕</button>
                         </div>
                         <table className="w-full text-center text-sm">
                             <tbody>
@@ -244,7 +244,7 @@ export default function Show({ product, related }) {
                                 ))}
                             </tbody>
                         </table>
-                        <p className="mt-4 text-xs leading-6 text-brown-soft">এটি সাধারণ মাপ। প্রতিটি পণ্যের প্রকৃত মাপ ভিন্ন হতে পারে; কেনার আগে নিশ্চিত না হলে আমাদের সাপোর্টে যোগাযোগ করুন।</p>
+                        <p className="mt-4 text-xs leading-6 text-brown-soft">These are general measurements. Actual sizes can vary by product. If you are unsure, please contact our support before ordering.</p>
                     </div>
                 </div>
             )}

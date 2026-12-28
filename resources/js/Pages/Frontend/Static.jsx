@@ -1,8 +1,8 @@
 import StoreLayout from '../../Layouts/StoreLayout';
 
 const CONTENT = {
-    about: { title: 'আমাদের সম্পর্কে', body: 'AHBORON বাংলাদেশের প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল ব্র্যান্ড। এই পাতার বিবরণ অ্যাডমিন প্যানেল থেকে সম্পাদনা করা হবে।' },
-    contact: { title: 'যোগাযোগ', body: 'যোগাযোগের তথ্য (ফোন, হোয়াটসঅ্যাপ, ইমেইল) অ্যাডমিন সেটিংস থেকে যুক্ত করা হবে।' },
+    about: { title: 'About Us', body: 'AHBORON is a premium fashion and lifestyle brand from Bangladesh. This page content will be editable from the admin panel.' },
+    contact: { title: 'Contact Us', body: 'Contact details (phone, WhatsApp, email) will be added from the admin settings.' },
 };
 
 export default function Static({ page }) {

@@ -18,11 +18,11 @@ class WishlistController extends Controller
         if ($existing) {
             $existing->delete();
 
-            return back()->with('success', 'উইশলিস্ট থেকে সরানো হয়েছে।');
+            return back()->with('success', 'Removed from wishlist.');
         }
 
         Wishlist::create(['user_id' => $request->user()->id, 'product_id' => $product->id]);
 
-        return back()->with('success', 'উইশলিস্টে যোগ হয়েছে।');
+        return back()->with('success', 'Added to wishlist.');
     }
 }

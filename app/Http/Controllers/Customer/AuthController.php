@@ -27,7 +27,7 @@ class AuthController extends Controller
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।'])->onlyInput('email');
+            return back()->withErrors(['email' => 'The email or password is incorrect.'])->onlyInput('email');
         }
 
         $request->session()->regenerate();
@@ -37,7 +37,7 @@ class AuthController extends Controller
         if ($user->status !== 'active') {
             Auth::logout();
 
-            return back()->withErrors(['email' => 'এই অ্যাকাউন্টটি স্থগিত করা হয়েছে।']);
+            return back()->withErrors(['email' => 'This account has been suspended.']);
         }
 
         return redirect()->intended($user->isStaff() ? route('admin.dashboard') : route('home'));
@@ -56,7 +56,7 @@ class AuthController extends Controller
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ], [
-            'mobile.regex' => 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন 017XXXXXXXX)।',
+            'mobile.regex' => 'Enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).',
         ]);
 
         $user = User::create([

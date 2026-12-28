@@ -27,7 +27,7 @@ class CartController extends Controller
 
             return [
                 'id' => $item->id,
-                'name' => $v->product->name_bn,
+                'name' => $v->product->name_en ?: $v->product->name_bn,
                 'size' => $v->size,
                 'quantity' => $item->quantity,
                 'max' => min($v->stock_quantity, 10),
@@ -62,7 +62,7 @@ class CartController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return back()->with('success', 'কার্টে যোগ হয়েছে।');
+        return back()->with('success', 'Added to cart.');
     }
 
     public function update(Request $request, CartItem $item): RedirectResponse
@@ -82,6 +82,6 @@ class CartController extends Controller
     {
         $this->cart->remove($request, $item);
 
-        return back()->with('success', 'পণ্যটি সরানো হয়েছে।');
+        return back()->with('success', 'Item removed.');
     }
 }

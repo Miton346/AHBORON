@@ -48,12 +48,12 @@ export default function Checkout({ districts, zones, upazilas, payment_methods }
                                 <label className="mb-1 block text-xs text-brown-soft">District *</label>
                                 <select value={data.district_id} onChange={(e) => setData('district_id', e.target.value)} className={field}>
                                     <option value="">Select district</option>
-                                    {districts.map((d) => <option key={d.id} value={d.id}>{d.name_bn}</option>)}
+                                    {districts.map((d) => <option key={d.id} value={d.id}>{d.name_en || d.name_bn}</option>)}
                                 </select>
                                 {errors.district_id && <p className="mt-1 text-xs text-red-700">{errors.district_id}</p>}
                                 {data.district_id && (
                                     <p className="mt-1 text-xs text-brown-soft">
-                                        {zone ? `Delivery charge: ৳${zone.charge} (${zone.name_bn})` : 'We do not deliver to this district yet.'}
+                                        {zone ? `Delivery charge: ৳${Number(zone.charge).toLocaleString('bn-BD')} (${zone.name_en || zone.name_bn})` : 'We do not deliver to this district yet.'}
                                     </p>
                                 )}
                             </div>
@@ -62,7 +62,7 @@ export default function Checkout({ districts, zones, upazilas, payment_methods }
                                     <label className="mb-1 block text-xs text-brown-soft">Upazila / Thana</label>
                                     <select value={data.upazila_id} onChange={(e) => setData('upazila_id', e.target.value)} className={field}>
                                         <option value="">Select</option>
-                                        {districtUpazilas.map((u) => <option key={u.id} value={u.id}>{u.name_bn}</option>)}
+                                        {districtUpazilas.map((u) => <option key={u.id} value={u.id}>{u.name_en || u.name_bn}</option>)}
                                     </select>
                                 </div>
                             )}
@@ -105,7 +105,7 @@ export default function Checkout({ districts, zones, upazilas, payment_methods }
                 <aside className="h-fit border border-beige bg-white p-6">
                     <p className="mb-4 font-serif text-xl text-brown">Order summary</p>
                     <p className="text-sm text-brown-soft">The final total is calculated when you place the order.</p>
-                    {zone && <p className="mt-2 text-sm text-brown">Delivery: ৳{zone.charge}</p>}
+                    {zone && <p className="mt-2 text-sm text-brown">Delivery: ৳{Number(zone.charge).toLocaleString('bn-BD')}</p>}
                     <button disabled={processing || submitting || !zone} className="btn-primary btn-block mt-6">
                         {submitting ? 'Placing order…' : 'Place order'}
                     </button>

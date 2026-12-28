@@ -58,7 +58,7 @@ class HomeController extends Controller
         return $query->where('status', 'active')->with('images')->latest()->limit(8)->get()
             ->map(fn (Product $p) => [
                 'id' => $p->id,
-                'name' => $p->name_bn,
+                'name' => $p->name_en ?: $p->name_bn,
                 'slug' => $p->slug,
                 'price' => $p->currentPrice(),
                 'regular_price' => (float) $p->regular_price,
