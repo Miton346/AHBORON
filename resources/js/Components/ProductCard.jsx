@@ -30,7 +30,7 @@ export default function ProductCard({ product }) {
                 <ProductImage src={product.image} alt={product.name} className="img-zoom h-full w-full" />
             </div>
             <div className="flex flex-1 flex-col p-3">
-                <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-medium text-ink">{product.name}</h3>
+                <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-bold text-ink">{product.name}</h3>
                 <div className="mt-2 flex items-center justify-between gap-2">
                     <Price current={product.price} regular={product.regular_price} />
                     <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brown text-white transition group-hover:bg-brown-dark">

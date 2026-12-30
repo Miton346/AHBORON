@@ -76,7 +76,7 @@ function CategoryBlock({ categories, title }) {
                     </Link>
                 ))}
                 <Link href="/products?sale=1" className="w-24 shrink-0 snap-start md:w-36">
-                    <span className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#B5476A] to-[#9C3658] text-center text-white">
+                    <span className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#18181B] to-[#000000] text-center text-white">
                         <b className="text-xl">SALE</b>
                         <span className="text-xs">Deals now</span>
                     </span>

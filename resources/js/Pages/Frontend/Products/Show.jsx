@@ -102,7 +102,7 @@ export default function Show({ product, related }) {
                     {/* Buying panel */}
                     <div className="sm:col-span-5">
                         <p className="text-xs font-medium uppercase tracking-[0.25em] text-champagne-dark">{product.category}</p>
-                        <h1 className="mt-3 font-serif text-3xl leading-tight text-brown md:text-4xl">{product.name}</h1>
+                        <h1 className="mt-3 text-3xl font-extrabold leading-tight text-brown md:text-4xl">{product.name}</h1>
 
                         <div className="mt-4 flex items-center gap-3 text-sm text-brown-soft">
                             <span className="flex text-champagne-dark">
@@ -148,30 +148,39 @@ export default function Show({ product, related }) {
                         )}
 
                         <form onSubmit={addToCart} className="mt-8 space-y-4">
-                            <div className="flex items-center gap-4">
-                                <span className="text-sm font-medium text-brown">Quantity</span>
-                                <div className="flex items-center rounded-md border border-beige bg-white">
-                                    <button type="button" aria-label="Decrease" onClick={() => setData('quantity', Math.max(1, data.quantity - 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">−</button>
-                                    <span className="min-w-10 text-center text-sm" aria-live="polite">{data.quantity}</span>
-                                    <button type="button" aria-label="Increase" onClick={() => setData('quantity', Math.min(maxQty, data.quantity + 1))} className="px-4 py-2 text-brown transition hover:text-champagne-dark">+</button>
+                            <div className="flex items-stretch gap-2">
+                                <div className="flex shrink-0 items-center rounded-2xl border border-beige bg-white">
+                                    <button type="button" aria-label="Decrease" onClick={() => setData('quantity', Math.max(1, data.quantity - 1))} className="px-3 py-3">−</button>
+                                    <span className="min-w-6 text-center text-sm font-bold" aria-live="polite">{data.quantity}</span>
+                                    <button type="button" aria-label="Increase" onClick={() => setData('quantity', Math.min(maxQty, data.quantity + 1))} className="px-3 py-3">+</button>
                                 </div>
-                            </div>
-
-                            <Button type="submit" variant="primary" className="btn-block py-4 text-base" disabled={processing || outOfStock} icon={<CartIcon />}>
-                                Add to cart
-                            </Button>
-                            <div className="grid grid-cols-2 gap-3">
-                                <Button variant="gold" onClick={buyNow} disabled={processing || outOfStock} icon={<BagIcon />}>Buy now</Button>
-                                <Button variant="outline" onClick={toggleWishlist} icon={<HeartIcon fill={product.in_wishlist ? 'currentColor' : 'none'} />}>
-                                    {product.in_wishlist ? 'In wishlist' : 'Add to wishlist'}
+                                <Button type="submit" variant="gold" className="min-w-0 flex-1 justify-center py-3 shadow-md" disabled={processing || outOfStock} icon={<CartIcon />}>
+                                    Add to cart
                                 </Button>
+                                <button type="button" onClick={toggleWishlist} aria-label="Wishlist" aria-pressed={product.in_wishlist} className="flex w-12 shrink-0 items-center justify-center rounded-2xl border border-beige bg-white transition active:scale-90">
+                                    <HeartIcon fill={product.in_wishlist ? 'currentColor' : 'none'} />
+                                </button>
+                            </div>
+                            <Button variant="primary" className="btn-block justify-center py-4" onClick={buyNow} disabled={processing || outOfStock} icon={<span aria-hidden="true">⚡</span>}>
+                                Order now
+                            </Button>
+                            <div className="fixed inset-x-0 bottom-0 z-[45] flex items-center gap-2 border-t border-beige bg-white p-3 md:hidden">
+                                <div className="min-w-0 flex-1">
+                                    <p className="truncate text-sm font-bold">{product.name}</p>
+                                    <p className="text-sm font-extrabold">৳{Number(product.price).toLocaleString('en-US')}</p>
+                                </div>
+                                <Button type="submit" variant="outline" disabled={processing || outOfStock}>Add</Button>
+                                <Button variant="primary" onClick={buyNow} disabled={processing || outOfStock}>Order now</Button>
                             </div>
                         </form>
 
-                        <div className="mt-10 grid grid-cols-1 gap-4 rounded-lg bg-cream p-5 text-sm text-brown-soft">
-                            <div className="flex gap-3"><TruckIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Delivery:</span> Dhaka: 1–2 working days; outside Dhaka: 3–5 working days. The delivery charge is shown at checkout based on your district.</p></div>
-                            <div className="flex gap-3"><ReturnIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Returns:</span> Unused items in original condition can be returned within the return period.</p></div>
-                            <div className="flex gap-3"><ShieldIcon className="mt-0.5 shrink-0 text-champagne-dark" /><p><span className="font-medium text-brown">Secure shopping:</span> Cash on delivery or mobile banking.</p></div>
+                        <div className="mt-6 grid grid-cols-3 divide-x divide-beige rounded-3xl border border-beige bg-white">
+                            {[[TruckIcon, 'Fast delivery'], [BagIcon, 'Cash on delivery'], [ShieldIcon, 'Secure checkout']].map(([TrustIcon, text]) => (
+                                <div key={text} className="flex flex-col items-center gap-2 p-4 text-center">
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow"><TrustIcon /></span>
+                                    <p className="text-xs font-bold">{text}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>

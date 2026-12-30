@@ -3,19 +3,19 @@
 /* AHBORON premium palette (Softvally-inspired).
    Token names are kept so existing components keep working; values follow the brand brief. */
 @theme {
-    --color-ivory: #FFFDFC;
-    --color-cream: #F9E9EE;            /* Soft Blush */
-    --color-beige: #EAE7E8;            /* Border */
-    --color-champagne: #AD496B;        /* Primary Burgundy Pink */
-    --color-champagne-dark: #8F3A56;
-    --color-champagne-light: #F3D4DF;
-    --color-brown: #71364E;            /* Deep Burgundy */
-    --color-brown-dark: #5A2A3D;
-    --color-brown-soft: #77747A;       /* Secondary text */
-    --color-ink: #29252B;              /* Dark text */
+    --color-ivory: #F9FAFB;
+    --color-cream: #F1F2F4;            /* Soft Blush */
+    --color-beige: #E5E7EB;            /* Border */
+    --color-champagne: #18181B;        /* Primary Burgundy Pink */
+    --color-champagne-dark: #111113;
+    --color-champagne-light: #E4E4E7;
+    --color-brown: #111322;            /* Deep Burgundy */
+    --color-brown-dark: #09090B;
+    --color-brown-soft: #5B6270;       /* Secondary text */
+    --color-ink: #111322;              /* Dark text */
     --color-surface: #F7F7F9;          /* Light background */
-    --font-sans: "Poppins", "Noto Sans Bengali", system-ui, sans-serif;
-    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-serif: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
 }
 
 @layer base {
@@ -76,3 +76,10 @@
     }
     .fade-up { opacity: 1; }
 }
+
+/* Buttons and headings */
+.btn-primary, .btn-gold, .btn-outline { border-radius: 0.875rem; font-weight: 700; text-transform: uppercase; }
+.btn-primary { background: #18181B; color: #fff; border-color: #18181B; }
+.btn-gold { background: #F1F2F4; color: #111322; border-color: #E5E7EB; }
+.btn-outline { background: #fff; color: #111322; border: 1px solid #111322; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; }

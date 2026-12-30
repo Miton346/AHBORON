@@ -9,7 +9,7 @@ export default function FloatingActions({ showTop, progress, whatsapp }) {
         <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6">
             {showTop && (
                 <button aria-label="Back to top" onClick={() => window.scrollTo({ top: 0 })} className="h-12 w-12 rounded-full p-[3px] shadow-lg"
-                    style={{ background: `conic-gradient(#B5476A ${progress * 360}deg, #f3dbe2 0)` }}>
+                    style={{ background: `conic-gradient(#18181B ${progress * 360}deg, #f3dbe2 0)` }}>
                     <span className="flex h-full w-full items-center justify-center rounded-full bg-white text-champagne-dark">↑</span>
                 </button>
             )}

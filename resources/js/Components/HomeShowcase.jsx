@@ -4,8 +4,8 @@ import ProductCard from './ProductCard';
 import ProductImage from './ProductImage';
 
 const PROMOS = [
-    ['NEW SEASON', 'Winter Edit', 'from-[#FDEBE0] to-[#F8D3BF]', 'hoodie'],
-    ['LIMITED TIME', 'Style Week', 'from-[#F3EEFB] to-[#E4D9F5]', 'bag'],
+    ['NEW SEASON', 'Winter Edit', 'from-[#F1F2F4] to-[#E5E7EB]', 'hoodie'],
+    ['LIMITED TIME', 'Style Week', 'from-[#F1F2F4] to-[#E5E7EB]', 'bag'],
 ];
 const GROUP_NAMES = { men: 'Men', women: 'Women', lifestyle: 'Lifestyle' };
 const label = (g) => GROUP_NAMES[g] || String(g).replace(/^./, (c) => c.toUpperCase());
