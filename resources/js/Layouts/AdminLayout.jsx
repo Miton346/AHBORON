@@ -19,7 +19,7 @@ export default function AdminLayout({ title, children }) {
         <div className="flex min-h-screen bg-slate-50">
             {open && <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={() => setOpen(false)} />}
             <aside className={`fixed inset-y-0 left-0 z-50 w-60 overflow-y-auto border-r border-beige bg-white transition-transform md:static md:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="flex items-center justify-center border-b border-beige bg-white px-5 py-4"><img src="/assets/images/logo-premium.png" alt="AHBORON" className="h-12 w-auto object-contain" /></div>
+                <p className="border-b border-beige px-5 py-4 text-lg font-bold tracking-wide text-champagne-dark">AHBORON</p>
                 <nav className="px-3 py-2">
                     {GROUPS.map(([group, items]) => (
                         <div key={group}>

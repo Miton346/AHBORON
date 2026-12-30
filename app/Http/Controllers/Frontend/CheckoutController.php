@@ -24,16 +24,16 @@ class CheckoutController extends Controller
     {
         $cart = $this->cart->current($request, false);
         if (! $cart || $cart->items()->doesntExist()) {
-            return redirect()->route('cart.show')->with('error', 'Your cart is empty.');
+            return redirect()->route('cart.show')->with('error', 'আপনার কার্ট খালি।');
         }
 
         return Inertia::render('Frontend/Checkout', [
             'districts' => District::orderBy('name_en')->get(['id', 'name_en', 'name_bn']),
             'zones' => DeliveryZone::where('is_active', true)->with('districts:id')->get()->map(fn ($z) => [
-                'id' => $z->id, 'name_en' => $z->name, 'name_bn' => $z->name_bn, 'charge' => (float) $z->charge,
+                'id' => $z->id, 'name_bn' => $z->name_bn, 'charge' => (float) $z->charge,
                 'district_ids' => $z->districts->pluck('id')->values(),
             ])->values(),
-            'upazilas' => Upazila::orderBy('name_en')->get(['id', 'district_id', 'name_en', 'name_bn']),
+            'upazilas' => Upazila::orderBy('name_en')->get(['id', 'district_id', 'name_bn']),
             'payment_methods' => collect(config('payments.methods'))->map(fn ($m, $k) => [
                 'key' => $k, 'label' => $m['label'], 'mode' => $m['mode'],
                 'number' => $m['number'] ?? null,
@@ -58,9 +58,9 @@ class CheckoutController extends Controller
             'transaction_id' => ['required_if:payment_method,bkash,nagad,rocket', 'nullable', 'string', 'max:100'],
             'coupon_code' => ['nullable', 'string', 'max:50'],
         ], [
-            'mobile.regex' => 'Enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).',
-            'alt_mobile.different' => 'The alternative number must be different from the main number.',
-            'transaction_id.required_if' => 'Please enter the transaction ID for mobile payment.',
+            'mobile.regex' => 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন 017XXXXXXXX)।',
+            'alt_mobile.different' => 'বিকল্প নম্বরটি প্রধান নম্বর থেকে আলাদা হতে হবে।',
+            'transaction_id.required_if' => 'মোবাইল পেমেন্টের জন্য ট্রানজেকশন আইডি দিন।',
         ]);
 
         // The delivery zone is derived from the district on the server. The client's choice is never trusted.
@@ -68,20 +68,20 @@ class CheckoutController extends Controller
             ->whereHas('districts', fn ($q) => $q->where('districts.id', $data['district_id']))
             ->first();
         if (! $zone) {
-            throw ValidationException::withMessages(['district_id' => 'We do not deliver to this district right now.']);
+            throw ValidationException::withMessages(['district_id' => 'এই জেলায় এখন ডেলিভারি দেওয়া হচ্ছে না।']);
         }
         $data['delivery_zone_id'] = $zone->id;
 
         if (isset($data['upazila_id'])) {
             $belongs = Upazila::where('id', $data['upazila_id'])->where('district_id', $data['district_id'])->exists();
             if (! $belongs) {
-                throw ValidationException::withMessages(['upazila_id' => 'The selected upazila does not match the district.']);
+                throw ValidationException::withMessages(['upazila_id' => 'উপজেলাটি জেলার সাথে মেলে না।']);
             }
         }
 
         $cart = $this->cart->current($request, false);
         if (! $cart) {
-            return redirect()->route('cart.show')->with('error', 'Your cart is empty.');
+            return redirect()->route('cart.show')->with('error', 'আপনার কার্ট খালি।');
         }
 
         try {
@@ -95,6 +95,6 @@ class CheckoutController extends Controller
         }
 
         return redirect()->route('orders.receipt', $order->order_number)
-            ->with('success', 'Your order has been placed successfully.');
+            ->with('success', 'আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।');
     }
 }
