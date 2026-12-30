@@ -99,7 +99,7 @@ class CheckoutService
                     'order_id' => $order->id,
                     'product_id' => $variant->product_id,
                     'product_variant_id' => $variant->id,
-                    'product_name' => $variant->product->name_bn,
+                    'product_name' => $variant->product->name_en ?: $variant->product->name_bn,
                     'sku' => $variant->sku,
                     'size' => $variant->size,
                     'quantity' => $item->quantity,

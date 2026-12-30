@@ -178,3 +178,10 @@ Route::prefix('admin')->middleware(['auth', 'admin.access', 'role:super-admin|ad
         fclose($out);
     }, 'subscribers.csv'));
 });
+
+Route::post('/newsletter', function (\Illuminate\Http\Request $request) {
+    $data = $request->validate(['email' => ['required', 'email', 'max:150']]);
+    \App\Models\NewsletterSubscriber::firstOrCreate(['email' => strtolower($data['email'])]);
+
+    return back()->with('success', 'Thank you for subscribing!');
+})->middleware('throttle:5,1');

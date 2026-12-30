@@ -31,6 +31,10 @@ class ProductController extends Controller
         };
         $query->orderBy(...$sort);
 
+        if ($request->boolean('sale')) {
+            $query->whereNotNull('sale_price')->whereColumn('sale_price', '<', 'regular_price');
+        }
+
         return Inertia::render('Frontend/Products/Index', [
             'products' => $query->paginate(12)->withQueryString()->through(fn (Product $p) => [
                 'id' => $p->id,

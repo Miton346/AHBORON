@@ -15,7 +15,7 @@ class HomeController extends Controller
 {
     public function __invoke(): Response
     {
-        $data = Cache::remember('storefront.home.v2', 300, function () {
+        $data = Cache::remember('storefront.home.v3', 300, function () {
             $now = now();
             $bannersFor = fn (string $position) => Banner::where('position', $position)
                 ->where('is_active', true)
@@ -29,7 +29,7 @@ class HomeController extends Controller
             return [
                 'layout' => HomepageSection::where('is_visible', true)->orderBy('sort_order')
                     ->get(['key', 'title_en', 'title_bn'])
-                    ->map(fn ($s) => ['key' => $s->key, 'title' => $s->title_bn ?: $s->title_en])->values(),
+                    ->map(fn ($s) => ['key' => $s->key, 'title' => $s->title_en ?: $s->title_bn])->values(),
                 'banners' => [
                     'hero' => $bannersFor('hero'),
                     'promo' => $bannersFor('promo'),
@@ -50,7 +50,9 @@ class HomeController extends Controller
             ];
         });
 
-        return Inertia::render('Frontend/Home', $data);
+        return Inertia::render('Frontend/Home', $data + [
+            'reviews' => \App\Models\Review::where('is_approved', true)->latest()->limit(10)->get(['id', 'reviewer_name', 'rating', 'body']),
+        ]);
     }
 
     private function cards($query)
@@ -58,7 +60,7 @@ class HomeController extends Controller
         return $query->where('status', 'active')->with('images')->latest()->limit(8)->get()
             ->map(fn (Product $p) => [
                 'id' => $p->id,
-                'name' => $p->name_bn,
+                'name' => $p->name_en ?: $p->name_bn,
                 'slug' => $p->slug,
                 'price' => $p->currentPrice(),
                 'regular_price' => (float) $p->regular_price,

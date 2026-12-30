@@ -97,3 +97,12 @@ Run `php artisan test`. Tests cover admin access rules, checkout totals, zone de
 3. Create `.env` from `.env.example`, set APP_DEBUG=false and the database values.
 4. Run `composer install --no-dev`, `npm install && npm run build`, `php artisan key:generate`, `php artisan migrate --seed --force`, `php artisan storage:link`.
 5. The original public/.htaccess (with hidden-file blocking and security headers) can be restored from git history.
+
+## English storefront and official logo (latest)
+- Customer-facing text is English: storefront, product pages, cart, checkout, receipt, account, login and register, static pages, and checkout/auth/cart/wishlist messages.
+- Product, category, district and upazila names use the English field first (`name_en`), with Bangla as fallback. Product descriptions use `description_en` first.
+- Prices stay in Bangladeshi Taka (৳) with Bangla digits.
+- Official logo: `public/assets/images/logo-horizontal.png` (used everywhere, including invoices and receipts). `logo-mark.png` is the hanger mark. Favicons are made from the mark on white.
+- Products without a photo show a neutral blush placeholder with the AHBORON mark. Clothing icons are removed.
+- Admin panel text is still Bangla. It was not changed in this update.
+- Rebuild the frontend after pulling: `npm install && npm run build` (the built files are included in `public/build`).

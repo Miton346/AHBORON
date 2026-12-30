@@ -1,44 +1,54 @@
 @import "tailwindcss";
 
+/* AHBORON premium palette (Softvally-inspired).
+   Token names are kept so existing components keep working; values follow the brand brief. */
 @theme {
-    --color-ivory: #FFFFFF;
-    --color-cream: #FCE9EF;
-    --color-beige: #F2DDE3;
-    --color-champagne: #D9859B;
-    --color-champagne-dark: #B5476A;
-    --color-brown: #5A1F2E;
-    --color-brown-dark: #2A1420;
-    --color-brown-soft: #6B6B6B;
-    --color-champagne-light: #F6CBD6;
-    --font-sans: "Nunito", "Noto Sans Bengali", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    --color-ivory: #FFFDFC;
+    --color-cream: #F9E9EE;            /* Soft Blush */
+    --color-beige: #EAE7E8;            /* Border */
+    --color-champagne: #AD496B;        /* Primary Burgundy Pink */
+    --color-champagne-dark: #8F3A56;
+    --color-champagne-light: #F3D4DF;
+    --color-brown: #71364E;            /* Deep Burgundy */
+    --color-brown-dark: #5A2A3D;
+    --color-brown-soft: #77747A;       /* Secondary text */
+    --color-ink: #29252B;              /* Dark text */
+    --color-surface: #F7F7F9;          /* Light background */
+    --font-sans: "Poppins", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
 }
 
-body {
-    background-color: var(--color-ivory);
+@layer base {
+    html { scroll-behavior: smooth; }
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+    }
+    h1, h2 {
+        font-family: var(--font-serif);
+        letter-spacing: -0.01em;
+    }
+    img { max-width: 100%; height: auto; }
 }
 
-
-/* ---------- Premium button system ---------- */
+/* Premium button system */
 .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-brown text-ivory shadow-sm hover:bg-brown-dark hover:shadow-lg hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-brown text-white shadow-sm hover:bg-brown-dark hover:shadow-lg hover:-translate-y-0.5;
 }
 .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-champagne text-brown-dark shadow-sm hover:bg-champagne-dark hover:text-ivory hover:shadow-lg hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] bg-champagne text-white shadow-sm hover:bg-champagne-dark hover:shadow-lg hover:-translate-y-0.5;
 }
 .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] border border-brown bg-transparent text-brown hover:bg-brown hover:text-ivory;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] border border-brown bg-transparent text-brown hover:bg-brown hover:text-white;
 }
 .btn-ghost {
-    @apply inline-flex items-center gap-2 bg-transparent px-3 py-2 text-sm text-brown transition duration-300 hover:text-champagne-dark;
+    @apply inline-flex items-center gap-2 bg-transparent px-3 py-2 text-sm text-brown transition duration-300 hover:text-champagne;
 }
-.btn-sm {
-    @apply px-4 py-2 text-xs;
-}
-.btn-block {
-    @apply w-full;
-}
+.btn-sm { @apply px-4 py-2 text-xs; }
+.btn-block { @apply w-full; }
 
-/* ---------- Cards and imagery ---------- */
+/* Cards and imagery */
 .card-lift {
     @apply transition duration-500 ease-out hover:-translate-y-1 hover:shadow-xl;
 }
@@ -46,9 +56,23 @@ body {
     @apply transition duration-700 ease-out group-hover:scale-105;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .btn-primary, .btn-gold, .btn-outline, .card-lift, .img-zoom { transition: none; transform: none !important; }
+/* Lightweight fade-up on scroll (added by IntersectionObserver where used) */
+.fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
+.fade-up.is-visible { opacity: 1; transform: none; }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Hide scrollbars for horizontal product rails */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn-primary, .btn-gold, .btn-outline, .card-lift, .img-zoom, .fade-up {
+        transition: none;
+        transform: none !important;
+    }
+    .fade-up { opacity: 1; }
+}

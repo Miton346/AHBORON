@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import StoreLayout from '../../Layouts/StoreLayout';
 import ProductCard from '../../Components/ProductCard';
 import ProductImage from '../../Components/ProductImage';
+import Reviews from '../../Components/Reviews';
 import HomeShowcase from '../../Components/HomeShowcase';
 import DefaultHero from '../../Components/DefaultHero';
 import HeroCarousel from '../../Components/HeroCarousel';
@@ -13,20 +14,20 @@ const PRODUCT_SECTIONS = ['trending', 'new_arrivals', 'best_sellers', 'featured'
 /** Renders the homepage in the order and visibility the admin set in the Homepage Builder. */
 const TITLES = { categories: 'Shop by category', newsletter: 'Stay updated', trending: 'Trending', new_arrivals: 'New arrivals', best_sellers: 'Best sellers', featured: 'Featured' };
 
-export default function Home({ layout, banners, categories, sections, themed }) {
+export default function Home({ layout, banners, categories, sections, themed, reviews }) {
     return (
         <StoreLayout>
             {layout.map((block) => {
                 if (block.key === 'hero') return <HeroBlock key="hero" banners={banners.hero} />;
                 if (block.key === 'categories') return <CategoryBlock key="categories" categories={categories} title={TITLES[block.key] || block.title} />;
                 if (block.key === 'promo') return <PromoBlock key="promo" banners={banners.promo} />;
-                if (block.key === 'newsletter') return <NewsletterBlock key="newsletter" title={TITLES[block.key] || block.title} />;
                 if (PRODUCT_SECTIONS.includes(block.key) && sections[block.key]?.length > 0) {
                     return <ProductBlock key={block.key} title={TITLES[block.key] || block.title} products={sections[block.key]} />;
                 }
                 return null;
             })}
             <HomeShowcase themed={themed} />
+            <Reviews reviews={reviews} />
         </StoreLayout>
     );
 }
@@ -74,6 +75,12 @@ function CategoryBlock({ categories, title }) {
                         <p className="mt-2 text-xs font-semibold text-brown md:text-sm">{c.name_en || c.name_bn}</p>
                     </Link>
                 ))}
+                <Link href="/products?sale=1" className="w-24 shrink-0 snap-start md:w-36">
+                    <span className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#B5476A] to-[#9C3658] text-center text-white">
+                        <b className="text-xl">SALE</b>
+                        <span className="text-xs">Deals now</span>
+                    </span>
+                </Link>
             </div>
         </section>
     );
@@ -93,15 +100,3 @@ function ProductBlock({ title, products }) {
     );
 }
 
-function NewsletterBlock({ title }) {
-    return (
-        <section className="bg-cream py-14 text-center">
-            <p className="font-serif text-xl text-brown">{title}</p>
-            <p className="mt-2 text-sm text-brown-soft">Be first to hear about new collections and offers.</p>
-            <form className="mx-auto mt-6 flex max-w-md gap-2 px-4" onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder="Enter your email" className="flex-1 border border-beige bg-white px-4 py-2 text-sm" />
-                <Button variant="primary" className="px-6">Subscribe</Button>
-            </form>
-        </section>
-    );
-}
