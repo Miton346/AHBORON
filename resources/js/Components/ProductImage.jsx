@@ -4,7 +4,8 @@
  */
 export default function ProductImage({ src, alt, className = '' }) {
     if (src) {
-        return <img src={`/storage/${src}`} alt={alt || ''} loading="lazy" className={`object-cover ${className}`} />;
+        const url = src.startsWith('/') ? src : `/storage/${src}`;
+        return <img src={url} alt={alt || ''} loading="lazy" className={`object-cover ${className}`} />;
     }
 
     return (

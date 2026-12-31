@@ -47,7 +47,7 @@ export default function HeroCarousel({ banners }) {
 
     return (
         <section
-            className="group relative h-[440px] overflow-hidden bg-brown md:h-[600px]"
+            className="group relative aspect-[16/9] w-full overflow-hidden bg-brown"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
@@ -62,8 +62,9 @@ export default function HeroCarousel({ banners }) {
                     aria-hidden={i !== index}
                 >
                     <ProductImage src={b.image} alt={b.title || 'Campaign'} className="h-full w-full" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-brown-dark/70 via-brown-dark/20 to-transparent" />
-                    {(b.title || b.link) && (
+                    {b.plain && <Link href={b.link || '/products'} aria-label={b.title || 'Shop collection'} className="absolute inset-0" tabIndex={i === index ? 0 : -1} />}
+                    {!b.plain && <div className="absolute inset-0 bg-gradient-to-r from-brown-dark/70 via-brown-dark/20 to-transparent" />}
+                    {!b.plain && (b.title || b.link) && (
                         <div className="absolute bottom-16 left-6 max-w-lg text-ivory md:bottom-24 md:left-16">
                             {b.title && <h2 className="font-serif text-3xl leading-tight md:text-5xl">{b.title}</h2>}
                             {b.link && (

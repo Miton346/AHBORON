@@ -1,3 +1,4 @@
+import PageBanner from '../../../Components/PageBanner';
 import { Link, router } from '@inertiajs/react';
 import StoreLayout from '../../../Layouts/StoreLayout';
 import ProductCard from '../../../Components/ProductCard';
@@ -8,6 +9,7 @@ export default function Index({ products, filters, categories }) {
     return (
         <StoreLayout>
             <div className="mx-auto max-w-7xl px-4 py-10">
+                <PageBanner n={5} className="mb-8" />
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <h1 className="font-serif text-3xl text-brown">{filters.q ? `Results for "${filters.q}"` : 'All products'}</h1>
                     <div className="flex gap-3">

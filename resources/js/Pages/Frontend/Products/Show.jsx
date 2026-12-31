@@ -1,3 +1,4 @@
+import PageBanner from '../../../Components/PageBanner';
 import { useForm, router, Link } from '@inertiajs/react';
 import { useState, useMemo, useEffect } from 'react';
 import StoreLayout from '../../../Layouts/StoreLayout';
@@ -224,6 +225,7 @@ export default function Show({ product, related }) {
                     )}
                 </section>
 
+                <PageBanner n={7} className="my-12" />
                 {related.length > 0 && (
                     <section className="mt-20">
                         <div className="mb-8 flex items-end justify-between">

@@ -4,10 +4,12 @@ import ProductCard from '../../Components/ProductCard';
 import ProductImage from '../../Components/ProductImage';
 import Reviews from '../../Components/Reviews';
 import HomeShowcase from '../../Components/HomeShowcase';
-import DefaultHero from '../../Components/DefaultHero';
 import HeroCarousel from '../../Components/HeroCarousel';
 import Button from '../../Components/Button';
 import { ArrowIcon } from '../../Components/Icons';
+
+/** Storefront banners used until campaign banners are uploaded in the admin panel. */
+const HERO_FALLBACK = [1, 2, 4, 6].map((n) => ({ id: `fallback-${n}`, image: `/assets/images/banners/banner-${n}.jpg`, plain: true, link: '/products', title: 'AHBORON collection' }));
 
 const PRODUCT_SECTIONS = ['trending', 'new_arrivals', 'best_sellers', 'featured'];
 
@@ -35,7 +37,7 @@ export default function Home({ layout, banners, categories, sections, themed, re
 function HeroBlock({ banners }) {
     return (
         <>
-            {banners.length ? <HeroCarousel banners={banners} /> : <DefaultHero />}
+            <HeroCarousel banners={banners.length ? banners : HERO_FALLBACK} />
             <ul className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 px-3 pt-4 md:grid-cols-4">
                 {['Cash on Delivery', '7-Day Easy Returns', 'Authentic Products', 'Fast Delivery'].map((t) => (
                     <li key={t} className="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white p-3 text-xs font-bold text-brown shadow-sm">
@@ -49,7 +51,15 @@ function HeroBlock({ banners }) {
 }
 
 function PromoBlock({ banners }) {
-    if (!banners.length) return null;
+    if (!banners.length) {
+        return (
+            <section className="mx-auto max-w-7xl px-4 py-12">
+                <Link href="/products" className="block overflow-hidden rounded-2xl">
+                    <img src="/assets/images/banners/banner-3.jpg" alt="Step into style with AHBORON" loading="lazy" className="aspect-[2.67/1] w-full object-cover" />
+                </Link>
+            </section>
+        );
+    }
     return (
         <section className="mx-auto grid max-w-7xl gap-4 px-4 py-12 md:grid-cols-2">
             {banners.map((b) => (
