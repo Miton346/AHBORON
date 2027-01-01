@@ -180,7 +180,7 @@ export default function StoreLayout({ children }) {
                     </div>
                 </div>
                 <p className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-xs text-white/60">
-                    © {new Date().getFullYear()} AHBORON. All rights reserved. Founder: Miton Roy.
+                    © {new Date().getFullYear()} Mr. Roy. AHBORON. All rights reserved.
                 </p>
             </footer>
         </div>

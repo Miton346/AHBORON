@@ -75,7 +75,7 @@ function CategoryBlock({ categories, title }) {
     if (!categories.length) return null;
     return (
         <section className="mx-auto w-full max-w-7xl py-8">
-            <h2 className="mb-4 px-4 font-serif text-2xl text-brown">{title}</h2>
+            <div className="mb-5 px-4"><h2 className="font-serif text-2xl text-brown">{title}</h2><span aria-hidden="true" className="mt-2 block h-px w-12 bg-champagne" /></div>
             <div className="flex snap-x gap-3 overflow-x-auto px-4 pb-3">
                 {categories.map((c) => (
                     <Link key={c.id} href={`/products?category=${c.slug}`} className="group w-24 shrink-0 snap-start text-center md:w-36">
@@ -86,7 +86,7 @@ function CategoryBlock({ categories, title }) {
                     </Link>
                 ))}
                 <Link href="/products?sale=1" className="w-24 shrink-0 snap-start md:w-36">
-                    <span className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#18181B] to-[#000000] text-center text-white">
+                    <span className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl bg-[#111214] text-center text-white">
                         <b className="text-xl">SALE</b>
                         <span className="text-xs">Deals now</span>
                     </span>
@@ -100,7 +100,7 @@ function ProductBlock({ title, products }) {
     return (
         <section className="mx-auto max-w-7xl px-4 py-12">
             <div className="mb-8 flex items-end justify-between">
-                <h2 className="font-serif text-2xl text-brown">{title}</h2>
+                <div><h2 className="font-serif text-2xl text-brown">{title}</h2><span aria-hidden="true" className="mt-2 block h-px w-12 bg-champagne" /></div>
                 <Button variant="ghost" href="/products" icon={<ArrowIcon />}>View all</Button>
             </div>
             <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
