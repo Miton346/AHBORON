@@ -11,6 +11,10 @@ use Inertia\Inertia;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/men', [\App\Http\Controllers\Frontend\CollectionController::class, 'show'])->defaults('page', 'men')->name('collections.men');
+Route::get('/women', [\App\Http\Controllers\Frontend\CollectionController::class, 'show'])->defaults('page', 'women')->name('collections.women');
+Route::get('/lifestyle', [\App\Http\Controllers\Frontend\CollectionController::class, 'show'])->defaults('page', 'lifestyle')->name('collections.lifestyle');
+Route::get('/new-arrivals', [\App\Http\Controllers\Frontend\CollectionController::class, 'show'])->defaults('page', 'new-arrivals')->name('collections.new');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 Route::post('/wishlist/{product}', [\App\Http\Controllers\Frontend\WishlistController::class, 'toggle'])->middleware('auth')->name('wishlist.toggle');
 

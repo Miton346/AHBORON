@@ -3,8 +3,9 @@ import { useState } from 'react';
 import Price from './Price';
 import ProductImage from './ProductImage';
 import { Icon } from './StoreIcons';
+import Reveal from './Reveal';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, delay = 0 }) {
     const [liked, setLiked] = useState(() => {
         try { return localStorage.getItem(`wish:${product.id}`) === '1'; } catch { return false; }
     });
@@ -18,7 +19,8 @@ export default function ProductCard({ product }) {
     const off = regular > price ? Math.round((1 - price / regular) * 100) : 0;
 
     return (
-        <Link href={`/products/${product.slug}`} className="group card-lift relative flex flex-col overflow-hidden rounded-xl border border-beige bg-white">
+        <Reveal delay={delay}>
+        <Link href={`/products/${product.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-beige bg-white">
             {off > 0 && (
                 <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-champagne px-2.5 py-0.5 text-[11px] font-semibold text-white">-{off}%</span>
             )}
@@ -27,7 +29,7 @@ export default function ProductCard({ product }) {
                 <Icon name="heart" className="h-4 w-4" strokeWidth={liked ? 2.2 : 1.8} />
             </button>
             <div className="aspect-[3/4] overflow-hidden bg-surface">
-                <ProductImage src={product.image} alt={product.name} className="img-zoom h-full w-full" />
+                <ProductImage src={product.image} alt={product.name} className="h-full w-full" />
             </div>
             <div className="flex flex-1 flex-col p-3">
                 <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-bold text-ink">{product.name}</h3>
@@ -40,5 +42,6 @@ export default function ProductCard({ product }) {
                 {!product.in_stock && <p className="mt-1 text-xs text-brown-soft">Out of stock</p>}
             </div>
         </Link>
+        </Reveal>
     );
 }

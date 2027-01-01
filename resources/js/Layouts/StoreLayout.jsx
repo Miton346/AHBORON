@@ -9,10 +9,10 @@ import PaymentIcons from '../Components/PaymentIcons';
 import { Icon } from '../Components/StoreIcons';
 
 const NAV = [
-    { label: 'Men', href: '/products?category=men' },
-    { label: 'Women', href: '/products?category=women' },
-    { label: 'Lifestyle', href: '/products?category=lifestyle' },
-    { label: 'New Arrivals', href: '/products?sort=new' },
+    { label: 'Men', href: '/men' },
+    { label: 'Women', href: '/women' },
+    { label: 'Lifestyle', href: '/lifestyle' },
+    { label: 'New Arrivals', href: '/new-arrivals' },
 ];
 
 const SERVICES = [

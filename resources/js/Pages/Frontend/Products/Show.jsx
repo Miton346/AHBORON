@@ -215,7 +215,7 @@ export default function Show({ product, related }) {
                     ) : (
                         <div className="mt-6 grid gap-4 md:grid-cols-2">
                             {product.reviews.map((r, i) => (
-                                <article key={i} className="card-lift rounded-lg border border-beige bg-white p-6">
+                                <article key={i} className="rounded-lg border border-beige bg-white p-6">
                                     <div className="flex text-champagne-dark">{[1, 2, 3, 4, 5].map((n) => <StarIcon key={n} filled={n <= r.rating} />)}</div>
                                     <p className="mt-3 leading-7 text-brown">{r.body}</p>
                                     <p className="mt-3 text-xs text-brown-soft">— {r.name}</p>
@@ -233,7 +233,7 @@ export default function Show({ product, related }) {
                             <Button variant="ghost" href={`/products?category=${product.category_slug}`}>View all</Button>
                         </div>
                         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-                            {related.map((p) => <ProductCard key={p.id} product={{ ...p, regular_price: p.price, in_stock: true }} />)}
+                            {related.map((p, i) => <ProductCard key={p.id} product={{ ...p, regular_price: p.price, in_stock: true }} delay={i % 4} />)}
                         </div>
                     </section>
                 )}

@@ -104,7 +104,7 @@ function ProductBlock({ title, products }) {
                 <Button variant="ghost" href="/products" icon={<ArrowIcon />}>View all</Button>
             </div>
             <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-                {products.map((p) => <ProductCard key={p.id} product={p} />)}
+                {products.map((p, i) => <ProductCard key={p.id} product={p} delay={i % 4} />)}
             </div>
         </section>
     );

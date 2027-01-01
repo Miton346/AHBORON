@@ -4,8 +4,8 @@ import Logo from './Logo';
 import { Icon } from './StoreIcons';
 
 export const SHOP_CATEGORIES = [
-    { label: 'Men', href: '/products?category=men', icon: 'user' },
-    { label: 'Women', href: '/products?category=women', icon: 'user' },
+    { label: 'Men', href: '/men', icon: 'user' },
+    { label: 'Women', href: '/women', icon: 'user' },
     { label: 'Shirts', href: '/products?category=shirts', icon: 'layers' },
     { label: 'T-Shirts', href: '/products?category=t-shirts', icon: 'tag' },
     { label: 'Panjabi', href: '/products?category=panjabi', icon: 'layers' },
@@ -15,15 +15,15 @@ export const SHOP_CATEGORIES = [
     { label: 'Bags', href: '/products?category=bags', icon: 'bag' },
     { label: 'Shoes', href: '/products?category=shoes', icon: 'package' },
     { label: 'Accessories', href: '/products?category=accessories', icon: 'sparkles' },
-    { label: 'Lifestyle', href: '/products?category=lifestyle', icon: 'heart' },
-    { label: 'New Arrivals', href: '/products?sort=new', icon: 'sparkles' },
+    { label: 'Lifestyle', href: '/lifestyle', icon: 'heart' },
+    { label: 'New Arrivals', href: '/new-arrivals', icon: 'sparkles' },
     { label: 'Sale', href: '/products?sale=1', icon: 'percent' },
 ];
 
 const QUICK = [
     { label: 'All Products', href: '/products', icon: 'grid' },
     { label: 'Best Sellers', href: '/products?sort=best', icon: 'tag' },
-    { label: 'New Arrivals', href: '/products?sort=new', icon: 'sparkles' },
+    { label: 'New Arrivals', href: '/new-arrivals', icon: 'sparkles' },
     { label: 'Wishlist', href: '/account', icon: 'heart' },
     { label: 'Track Your Order', href: '/account', icon: 'truck' },
     { label: 'FAQs', href: '/contact', icon: 'clock' },
